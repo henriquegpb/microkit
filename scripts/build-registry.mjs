@@ -93,8 +93,8 @@ function dependenciesOf(source, id) {
   const packages = specifiers.map((specifier) =>
     specifier.split("/").slice(0, specifier.startsWith("@") ? 2 : 1).join("/"),
   );
-  // React is the peer every consumer already has; the CLI must not install it.
-  return [...new Set(packages.filter((name) => name !== "react"))];
+  // React and React DOM are peers every consumer already has; the CLI must not install them.
+  return [...new Set(packages.filter((name) => name !== "react" && name !== "react-dom"))];
 }
 
 const outputDir = `${ROOT}/registry/microkit`;

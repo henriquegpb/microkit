@@ -56,9 +56,13 @@ import { definition as ProgressRingCheckDefinition } from "./progress-ring-check
 import { definition as CountUpNumberDefinition } from "./count-up-number/definition";
 import { definition as GlidePillTabsDefinition } from "./glide-pill-tabs/definition";
 import { definition as RollingNumberStepperDefinition } from "./rolling-number-stepper/definition";
+import { definition as ThemeSwitchTrioDefinition } from "./theme-switch-trio/definition";
+import { definition as CompleteSpinnerButtonDefinition } from "./complete-spinner-button/definition";
 
 export const interactionDefinitions: Interaction[] = [
   CursorEdgeGlowButtonDefinition,
+  ThemeSwitchTrioDefinition,
+  CompleteSpinnerButtonDefinition,
   CursorFollowShareButtonDefinition,
   FocusFieldDefinition,
   HoldToDeleteButtonDefinition,

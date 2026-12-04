@@ -2,7 +2,7 @@
 
 import { Moon, Sun } from "lucide";
 import { MorphIcon } from "morphicons/react";
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { flushSync } from "react-dom";
 
 export type Theme = "dark" | "light";
@@ -24,9 +24,20 @@ export const THEME_STORAGE_KEY = "microkit-theme";
  */
 const listeners = new Set<() => void>();
 
+/*
+ * Também observa o próprio atributo: o Theme Switch Trio da galeria troca o
+ * tema por conta própria, e o ícone daqui tem de acompanhar. As notificações
+ * síncronas do `commit` continuam — o observer chega num microtask, tarde
+ * demais para o `flushSync` da transição.
+ */
 const subscribe = (listener: () => void) => {
   listeners.add(listener);
-  return () => listeners.delete(listener);
+  const observer = new MutationObserver(listener);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  return () => {
+    listeners.delete(listener);
+    observer.disconnect();
+  };
 };
 
 const getSnapshot = (): Theme =>
@@ -38,14 +49,24 @@ const getServerSnapshot = (): Theme => "dark";
 
 export const useTheme = () => useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
-function commit(next: Theme) {
-  document.documentElement.dataset.theme = next;
+function persist(theme: Theme) {
   try {
-    localStorage.setItem(THEME_STORAGE_KEY, next);
+    localStorage.setItem(THEME_STORAGE_KEY, theme);
   } catch {
     // Sem localStorage — janela privada, armazenamento bloqueado — o tema vale
     // para esta visita e a próxima volta à preferência do sistema.
   }
+}
+
+function commit(next: Theme) {
+  const root = document.documentElement;
+  root.dataset.theme = next;
+  /* O Theme Switch Trio escreve estes dois também, como qualquer site que o
+   * copie espera; se só ele os escrevesse, a troca seguinte por aqui deixaria
+   * um `color-scheme` inline velho por cima do `:root[data-theme]`. */
+  root.classList.toggle("dark", next === "dark");
+  root.style.colorScheme = next;
+  persist(next);
   // Notificação síncrona: é o que faz o `flushSync` abaixo ter efeito.
   for (const listener of listeners) listener();
 }
@@ -87,6 +108,14 @@ export function toggleTheme(current: Theme) {
 export function ThemeToggle() {
   const theme = useTheme();
   const next = theme === "dark" ? "light" : "dark";
+
+  /* Uma troca feita por um componente da galeria também é uma escolha de quem
+   * lê, e tem de sobreviver ao recarregar como a feita por este botão. */
+  useEffect(() => {
+    const observer = new MutationObserver(() => persist(getSnapshot()));
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <button

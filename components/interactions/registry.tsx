@@ -58,8 +58,12 @@ import { ProgressRingCheckList } from "./progress-ring-check/component";
 import { CountUpStat } from "./count-up-number/component";
 import { GlidePillTabs } from "./glide-pill-tabs/component";
 import { RollingNumberStepper } from "./rolling-number-stepper/component";
+import { ThemeSwitchTrio } from "./theme-switch-trio/component";
+import { CompleteSpinnerButton } from "./complete-spinner-button/component";
 
 const interactionComponents: Record<string, ComponentType> = {
+  "theme-switch-trio": ThemeSwitchTrio,
+  "complete-spinner-button": CompleteSpinnerButton,
   "cursor-edge-glow-button": CursorEdgeGlowButton,
   "cursor-follow-share-button": CursorFollowShareButton,
   "focus-input": FocusField,

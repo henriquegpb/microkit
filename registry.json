@@ -23,6 +23,47 @@
       ]
     },
     {
+      "name": "theme-switch-trio",
+      "type": "registry:component",
+      "title": "Theme Switch Trio",
+      "description": "Three ways to switch the whole page between light and dark: a diagonal wipe from the corner of the new theme, a circle that grows out of the button, and a stick figure who pops up from the bottom of the screen, throws a lit match at the button and flips the theme where it lands.",
+      "author": "henriquegpb <https://github.com/henriquegpb>",
+      "categories": [
+        "button",
+        "click"
+      ],
+      "docs": "Live preview and the CSS, JavaScript and Tailwind variants: https://microkit.co/components/theme-switch-trio",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/microkit/theme-switch-trio.tsx",
+          "type": "registry:component",
+          "target": "@components/microkit/theme-switch-trio.tsx"
+        }
+      ]
+    },
+    {
+      "name": "complete-spinner-button",
+      "type": "registry:component",
+      "title": "Complete Spinner Button",
+      "description": "A Complete button that shrinks only in width into a circle while a ring spinner turns inside it, then fills green with a soft green glow as a check draws itself in.",
+      "author": "henriquegpb <https://github.com/henriquegpb>",
+      "categories": [
+        "button",
+        "click"
+      ],
+      "docs": "Live preview and the CSS, JavaScript and Tailwind variants: https://microkit.co/components/complete-spinner-button",
+      "files": [
+        {
+          "path": "registry/microkit/complete-spinner-button.tsx",
+          "type": "registry:component",
+          "target": "@components/microkit/complete-spinner-button.tsx"
+        }
+      ]
+    },
+    {
       "name": "cursor-follow-share-button",
       "type": "registry:component",
       "title": "Cursor Follow Share Button",
@@ -90,7 +131,7 @@
       "author": "henriquegpb <https://github.com/henriquegpb>",
       "categories": [
         "button",
-        "hover"
+        "click"
       ],
       "docs": "Live preview and the CSS, JavaScript and Tailwind variants: https://microkit.co/components/fuse-undo-button",
       "dependencies": [
