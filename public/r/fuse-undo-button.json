@@ -18,7 +18,7 @@
   "docs": "Live preview and the CSS, JavaScript and Tailwind variants: https://microkit.co/components/fuse-undo-button",
   "categories": [
     "button",
-    "hover"
+    "click"
   ],
   "type": "registry:component"
 }
