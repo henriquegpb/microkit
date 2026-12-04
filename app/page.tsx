@@ -136,8 +136,27 @@ function Icon({ name, size = 16, filled = false }: { name: keyof typeof icons; s
  * `reducedMotion="user"` because the rest of the catalog honours the setting,
  * and a morph degrades to the instant swap this used to be.
  */
-function CopyGlyph({ done }: { done: boolean }) {
-  return <MorphIcon icon={done ? CheckData : CopyData} size={16} strokeWidth={1.8} spring="snappy" reducedMotion="user" />;
+function CopyGlyph({ done, size = 16 }: { done: boolean; size?: number }) {
+  return <MorphIcon icon={done ? CheckData : CopyData} size={size} strokeWidth={1.8} spring="snappy" reducedMotion="user" />;
+}
+
+/*
+ * The install command, one click from the card. It sits inside `.card-info`
+ * next to the name, but it cannot sit inside the link: a button nested in an
+ * <a> is invalid and the click would also follow the link. So the bar is a
+ * plain container, the name is the link, and the link's `::after` stretches
+ * over the whole bar — clicking anywhere on it still opens the component, and
+ * this button is lifted above that layer.
+ */
+function CardCopyButton({ id, name }: { id: string; name: string }) {
+  const [copied, setCopied] = useState(false);
+  const command = registryInstallCommand(id, "npm");
+  const copy = async () => {
+    await navigator.clipboard?.writeText(command);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1400);
+  };
+  return <button type="button" className="card-copy" data-copied={copied || undefined} onClick={copy} aria-label={copied ? `Copied install command for ${name}` : `Copy install command for ${name}`} title={command}><CopyGlyph done={copied} size={13}/></button>;
 }
 type LibraryView = "all" | "libraries" | "favorites";
 
@@ -604,7 +623,16 @@ export default function Home() {
   const count = showingLibraries ? libraries.length : filtered.length;
   const heading = showingLibraries ? "Other libraries" : category === "All" ? GALLERY_HEADING : category;
 
-  return <div className={`app ${sidebar ? "" : "sidebar-is-collapsed"}`}><StructuredData schema={homeSchema}/><Header query={query} setQuery={setQuery}/><div className="shell"><Sidebar open={sidebar} toggle={()=>setSidebar(!sidebar)} choose={chooseCategory}/><div className="gallery-workspace"><HomeBackground/><div className="gallery-row"><main className="gallery-main"><HeroCard><RegistryCallout/></HeroCard><StarCard/><div className="gallery-header"><div>{/* The page's one h1, kept for the outline and for crawlers after the visible heading went: the hero already says what this page is. */}<h1 className="visually-hidden">{heading}</h1>{!showingLibraries && <Link className="gallery-index-link" href="/components">Browse all {interactions.length} as a list</Link>}</div><div className="gallery-controls"><label className="inline-search"><Icon name="search"/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Filter results" /></label>{!showingLibraries && <><select value={framework} onChange={e=>setFramework(e.target.value)}><option>All frameworks</option><option>React</option><option>CSS</option></select><select value={sort} onChange={e=>setSort(e.target.value)}><option>Newest</option><option>Popular</option><option>A–Z</option></select></>}</div></div><div className="active-filter"><span>{showingLibraries ? "Other libraries" : category === "All" ? "All components" : category}</span>{query && <button onClick={()=>setQuery("")}><Icon name="close"/> Clear search</button>}</div>{showingLibraries ? <section className="gallery-grid"><Glide items=".interaction-card" shapes=".card-info" className="card-glide" clip/>{libraries.map(library=><LibraryCard key={library.id} library={library}/>)}</section> : <section className="gallery-grid"><Glide items=".interaction-card" shapes=".card-info" className="card-glide" clip/>{filtered.map(item=><article className="interaction-card" key={item.id} onPointerDown={event=>{pressOrigin.current={x:event.clientX,y:event.clientY}}} onClick={event=>handleCardClick(event,item)}><div className="card-preview"><Demo id={item.id}/><FavoriteButton className={`favorite ${favorites.includes(item.id)?"saved":""}`} saved={favorites.includes(item.id)} label={`Save ${item.name}`} onClick={()=>toggleFavorite(item.id)}/></div><a className="card-info" href={`/components/${item.id}`}><span><h2>{item.name}</h2><p>{item.category}</p></span><span className="card-meta"><span>{item.framework}</span><span className="state-type">{item.type}</span></span></a></article>)}</section>}{!count && <div className="empty"><Icon name="search" size={28}/><h2>{showingLibraries ? "No libraries found" : "No interactions found"}</h2><p>Try a different search or clear your filters.</p><button onClick={()=>{setQuery("");setCategory("All");setFramework("All frameworks")}}>Clear all filters</button></div>}<Faq/><HomeFootnote/></main><aside className="sponsors-rail"><SponsorCard/></aside></div></div></div></div>;
+  return <div className={`app ${sidebar ? "" : "sidebar-is-collapsed"}`}><StructuredData schema={homeSchema}/><Header query={query} setQuery={setQuery}/><div className="shell"><Sidebar open={sidebar} toggle={()=>setSidebar(!sidebar)} choose={chooseCategory}/><div className="gallery-workspace"><HomeBackground/><div className="gallery-row"><main className="gallery-main"><HeroCard><RegistryCallout/></HeroCard><StarCard/><div className="gallery-header"><div>{/* The page's one h1, kept for the outline and for crawlers after the visible heading went: the hero already says what this page is. */}<h1 className="visually-hidden">{heading}</h1>{!showingLibraries && <Link className="gallery-index-link" href="/components">Browse all {interactions.length} as a list</Link>}</div><div className="gallery-controls"><label className="inline-search"><Icon name="search"/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Filter results" /></label>{!showingLibraries && <><select value={framework} onChange={e=>setFramework(e.target.value)}><option>All frameworks</option><option>React</option><option>CSS</option></select><select value={sort} onChange={e=>setSort(e.target.value)}><option>Newest</option><option>Popular</option><option>A–Z</option></select></>}</div></div><div className="active-filter"><span>{showingLibraries ? "Other libraries" : category === "All" ? "All components" : category}</span>{query && <button onClick={()=>setQuery("")}><Icon name="close"/> Clear search</button>}</div>{showingLibraries ? <section className="gallery-grid"><Glide items=".interaction-card" shapes=".card-info" className="card-glide" clip/>{libraries.map(library=><LibraryCard key={library.id} library={library}/>)}</section> : <section className="gallery-grid"><Glide items=".interaction-card" shapes=".card-info" className="card-glide" clip/>{filtered.map(item=><article className="interaction-card" key={item.id} onPointerDown={event=>{pressOrigin.current={x:event.clientX,y:event.clientY}}} onClick={event=>handleCardClick(event,item)}><div className="card-preview"><Demo id={item.id}/><FavoriteButton className={`favorite ${favorites.includes(item.id)?"saved":""}`} saved={favorites.includes(item.id)} label={`Save ${item.name}`} onClick={()=>toggleFavorite(item.id)}/></div><div className="card-info"><span className="card-title"><span className="card-title-row"><a className="card-link" href={`/components/${item.id}`}><h2>{item.name}</h2></a><CardCopyButton id={item.id} name={item.name}/></span><p>{item.category}</p></span><span className="card-meta"><span className="framework-label">{item.framework === "React" && <ReactMark/>}{item.framework}</span><span className="state-type" data-type={item.type}>{item.type}</span></span></div></article>)}</section>}{!count && <div className="empty"><Icon name="search" size={28}/><h2>{showingLibraries ? "No libraries found" : "No interactions found"}</h2><p>Try a different search or clear your filters.</p><button onClick={()=>{setQuery("");setCategory("All");setFramework("All frameworks")}}>Clear all filters</button></div>}<Faq/><HomeFootnote/></main><aside className="sponsors-rail"><SponsorCard/></aside></div></div></div></div>;
+}
+
+/*
+ * The React atom, drawn in `currentColor` so it takes the label's own colour.
+ * Inline rather than a file in /assets because an <img> cannot inherit colour,
+ * and the label changes colour with the theme.
+ */
+function ReactMark() {
+  return <svg className="framework-mark" viewBox="-11.5 -10.23 23 20.46" width={11} height={11} aria-hidden="true"><circle r="2.05" fill="currentColor"/><g fill="none" stroke="currentColor" strokeWidth="1.5"><ellipse rx="11" ry="4.2"/><ellipse rx="11" ry="4.2" transform="rotate(60)"/><ellipse rx="11" ry="4.2" transform="rotate(120)"/></g></svg>;
 }
 
 /*

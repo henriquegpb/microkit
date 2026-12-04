@@ -1154,3 +1154,84 @@ a.card-info:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
  * desenho em preto, em vez de trocar por outro arquivo.
  */
 :root[data-theme="light"] .github-mark { filter: brightness(0); }
+
+/*
+ * Nos cards de interações de clique, o rótulo "Click" ganha uma pílula clara
+ * quando o card está sob o cursor ou com foco de teclado — é o aviso de que a
+ * prévia só mostra alguma coisa se for clicada. Foco de teclado, e não
+ * `:focus-within`: clicar no botão da prévia também dá foco a ele, e a pílula
+ * ficava acesa depois que o cursor saía do card.
+ *
+ * A pílula precisa de padding dos dois lados, e o rótulo não tinha à direita.
+ * As margens negativas devolvem exatamente o que o padding novo tomou, então o
+ * texto fica no mesmo lugar dos outros cards e a pílula apenas se desenha em
+ * volta dele, sem empurrar nada quando aparece.
+ *
+ * No tema claro o card já é branco, e uma pílula branca sumiria nele; lá ela
+ * se inverte, pela mesma razão.
+ */
+.card-meta .state-type[data-type="Click"] {
+  margin: 0 -7px 0 -2px;
+  padding: 3px 7px;
+  border-radius: 999px;
+  transition: background-color .3s cubic-bezier(.22, 1, .36, 1), color .3s cubic-bezier(.22, 1, .36, 1);
+}
+.interaction-card:hover .card-meta .state-type[data-type="Click"],
+.interaction-card:has(:focus-visible) .card-meta .state-type[data-type="Click"] {
+  background: #ffffff;
+  color: #0b0c0e;
+}
+:root[data-theme="light"] .interaction-card:hover .card-meta .state-type[data-type="Click"],
+:root[data-theme="light"] .interaction-card:has(:focus-visible) .card-meta .state-type[data-type="Click"] {
+  background: #0f131a;
+  color: #ffffff;
+}
+
+/*
+ * O framework no card é só texto, sem a caixa que os outros rótulos de meta
+ * têm, com a marca do React à esquerda na mesma cor. O padding vertical fica
+ * para a linha manter a altura de antes.
+ */
+.card-meta .framework-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 0;
+  padding: 3px 0;
+}
+.card-meta .framework-mark { flex: none; display: block; }
+
+/*
+ * A barra de baixo do card de interação: o nome é o link, e o `::after` dele
+ * cobre a barra inteira, para que clicar em qualquer ponto continue abrindo o
+ * componente. O botão de copiar o comando fica por cima dessa camada — não
+ * pode ficar dentro do link, porque um botão dentro de um <a> é HTML inválido.
+ * O contorno de foco do link é desenhado na barra, onde ficava antes.
+ */
+.card-info { position: relative; }
+.card-title { min-width: 0; }
+.card-title-row { display: flex; align-items: center; gap: 4px; margin: 0 0 3px; }
+.card-title-row h2 { margin: 0; }
+.card-link { color: inherit; text-decoration: none; outline: none; }
+.card-link::after { content: ""; position: absolute; inset: 0; }
+.card-info:has(.card-link:focus-visible) { outline: 2px solid var(--blue); outline-offset: -2px; }
+.card-copy {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: -4px 0;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: color .15s, background-color .15s;
+}
+.card-copy:hover { color: var(--text); background: var(--surface3); }
+.card-copy[data-copied] { color: var(--text); }
+.card-copy:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
