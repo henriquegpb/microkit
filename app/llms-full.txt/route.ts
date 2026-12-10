@@ -2,6 +2,7 @@ import { interactions } from "../../content/interactions/catalog";
 import { splitCssVariant } from "../code-variants";
 import {
   REPO_URL,
+  SKILL_INSTALL_COMMAND,
   SITE_NAME,
   SITE_URL,
   registryInstallCommand,
@@ -104,6 +105,12 @@ Components using React state, refs or event handlers need \`"use client"\` at th
 top of the file in the Next.js App Router. The code is MIT licensed
 (${REPO_URL}); some interactions are adapted from publicly shared examples and
 rewritten here, and an attribution that needs correcting is worth an issue.
+
+To polish a whole interface rather than add one component, install the MicroKit
+Agent Skill. It finds the places in a React project that lack interaction
+feedback and wires the components below to the project's real actions:
+
+    ${SKILL_INSTALL_COMMAND}
 
 ## Interactions
 

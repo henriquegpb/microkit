@@ -63,6 +63,8 @@ import {
   PACKAGE_MANAGERS,
   REGISTRY_DIRECTORY_URL,
   REPO_URL,
+  SKILL_DOCS_URL,
+  SKILL_INSTALL_COMMAND,
   registryInstallCommand,
   registryItemAddress,
   registryRunner,
@@ -490,10 +492,8 @@ function StarCard() {
  * "New · Agent skill" is the loudest thing in the hero on purpose — a solid
  * brand pill, the only filled badge on the page.
  */
-const SKILL_INSTALL_COMMAND = "npx skills add henriquegpb/microkit";
-
 /** Copies the skill's install command; `source` says which copy of it was used. */
-function useSkillCopy(source: "hero" | "topbar") {
+function useSkillCopy(source: "hero" | "topbar" | "component") {
   const [copied, setCopied] = useState(false);
   const copy = async () => {
     await navigator.clipboard?.writeText(SKILL_INSTALL_COMMAND);
@@ -533,7 +533,7 @@ function HeroSkill() {
         <span className="skill-new">New · Agent skill</span>
         {/* `submit-link` borrows the topbar Submit link's arrow, which leaves up
             and to the right while a second one slides in behind it. */}
-        <a className="submit-link" href={`${REPO_URL}#use-with-your-coding-agent`} target="_blank" rel="noreferrer" onClick={()=>track("Skill docs clicked", { source: "hero" })}>
+        <a className="submit-link" href={SKILL_DOCS_URL} target="_blank" rel="noreferrer" onClick={()=>track("Skill docs clicked", { source: "hero" })}>
           How it works
           <span className="submit-link-icon" aria-hidden="true">
             <ArrowRight className="submit-link-arrow submit-link-arrow-current" size={14} strokeWidth={2.2}/>
@@ -1030,5 +1030,29 @@ function Installation({ item, copy, copied }: { item:Interaction; copy:(id:strin
       {PACKAGE_MANAGERS.map(name=><button key={name} type="button" role="tab" aria-selected={manager===name} className={manager===name ? "active" : ""} onClick={()=>setManager(name)}><PackageManagerLogo name={name}/>{name}</button>)}
     </div>
     <CodeBlock label="Terminal" code={registryInstallCommand(item.id, manager)} item={item} copy={copy} copied={copied}/>
+    <InstallSkillHint/>
   </section>;
+}
+
+/*
+ * The agent skill, offered where someone is already installing a component:
+ * the command above adds this one file, the skill finds every place in the
+ * project that needs one and wires it to the real action.
+ */
+function InstallSkillHint() {
+  const [copied, copyCommand] = useSkillCopy("component");
+  return (
+    <div className="install-skill">
+      <p className="install-skill-lead">
+        <span className="skill-new">New · Agent skill</span>
+        <span>Or let your coding agent find the spots in your UI that need it and wire them up.</span>
+      </p>
+      <div className="skill-command">
+        <code><span className="skill-command-runner">npx skills add </span>henriquegpb/microkit</code>
+        <button type="button" className="registry-copy" onClick={copyCommand} aria-label="Copy the command that installs the MicroKit agent skill">
+          <CopyGlyph done={copied}/>
+        </button>
+      </div>
+    </div>
+  );
 }

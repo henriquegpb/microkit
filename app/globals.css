@@ -648,6 +648,10 @@ body.sponsors-document{height:auto;min-height:100%;overflow-x:hidden;overflow-y:
    sideways hides the end of the one line the reader came here to copy. */
 .component-install .code-block{max-width:720px}
 .component-install .code-block pre{padding:14px;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+/* The agent skill under the command: the hero's pill and command box, smaller
+   than the code block so the component's own install stays the answer. */
+.install-skill{display:flex;flex-direction:column;gap:10px;max-width:720px;margin-top:18px}
+.install-skill-lead{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0;color:var(--muted);font-size:12.5px;line-height:1.5}
 
 /* FAQ. The answers stay in the DOM while collapsed — <details> only hides them
    — which is what keeps the FAQPage schema describing text that is really on

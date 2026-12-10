@@ -3,6 +3,8 @@ import {
   REGISTRY_DIRECTORY_URL,
   REPO_URL,
   SITE_NAME,
+  SKILL_INSTALL_COMMAND,
+  SKILL_SOURCE_URL,
   SITE_URL,
   registryInstallCommand,
   registryItemUrl,
@@ -107,6 +109,24 @@ one. Reach for a page when the reader wants plain CSS or JavaScript.
 - Source: ${REPO_URL}
 - Submit an interaction: ${SITE_URL}/submit
 - Sponsors: ${SITE_URL}/sponsors
+
+## Agent skill
+
+When the job is a whole interface rather than one component, MicroKit ships an
+Agent Skill. It audits a React project for missing interaction feedback (async
+buttons with no pending or success state, destructive actions with no
+safeguard, tabs that jump, numbers that snap), proposes a fix for each gap, and
+installs the matching components wired to the project's real actions and
+design tokens instead of their demo timers:
+
+    ${SKILL_INSTALL_COMMAND}
+
+In Claude Code it also installs as a plugin:
+
+    /plugin marketplace add henriquegpb/microkit
+    /plugin install microkit@microkit
+
+Source: ${SKILL_SOURCE_URL}
 
 ## Licence
 

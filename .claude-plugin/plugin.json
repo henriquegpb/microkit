@@ -1,0 +1,14 @@
+{
+  "name": "microkit",
+  "version": "1.0.0",
+  "description": "Audit a React interface for missing interaction feedback and fix each gap with an accessible, reduced-motion aware component from the @microkit shadcn registry.",
+  "author": {
+    "name": "Henrique Barone",
+    "url": "https://github.com/henriquegpb"
+  },
+  "homepage": "https://microkit.co",
+  "repository": "https://github.com/henriquegpb/microkit",
+  "license": "MIT",
+  "keywords": ["microinteractions", "animation", "shadcn", "react", "tailwindcss", "ui"],
+  "skills": "./skills/"
+}

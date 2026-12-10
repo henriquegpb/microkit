@@ -13,12 +13,17 @@
       "name": "microkit",
       "description": "Audit a React interface for missing interaction feedback and fix each gap with an accessible, reduced-motion aware component from the @microkit shadcn registry.",
       "source": "./",
-      "strict": false,
       "homepage": "https://microkit.co",
       "repository": "https://github.com/henriquegpb/microkit",
       "license": "MIT",
-      "keywords": ["microinteractions", "animation", "shadcn", "react", "tailwindcss", "ui"],
-      "skills": ["./skills/microinteraction-polish"]
+      "keywords": [
+        "microinteractions",
+        "animation",
+        "shadcn",
+        "react",
+        "tailwindcss",
+        "ui"
+      ]
     }
   ]
 }
