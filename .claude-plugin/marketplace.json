@@ -12,7 +12,7 @@
     {
       "name": "microkit",
       "description": "Audit a React interface for missing interaction feedback and fix each gap with an accessible, reduced-motion aware component from the @microkit shadcn registry.",
-      "source": "./",
+      "source": "./plugins/microkit",
       "homepage": "https://microkit.co",
       "repository": "https://github.com/henriquegpb/microkit",
       "license": "MIT",

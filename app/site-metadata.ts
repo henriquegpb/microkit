@@ -6,7 +6,7 @@ export const REPO_URL = "https://github.com/henriquegpb/microkit";
 /** The agent skill's install command and the README section that explains it. */
 export const SKILL_INSTALL_COMMAND = "npx skills add henriquegpb/microkit";
 export const SKILL_DOCS_URL = `${REPO_URL}#use-with-your-coding-agent`;
-export const SKILL_SOURCE_URL = `${REPO_URL}/tree/main/skills/microinteraction-polish`;
+export const SKILL_SOURCE_URL = `${REPO_URL}/tree/main/plugins/microkit/skills/microinteraction-polish`;
 export const SITE_NAME = "MicroKit UI";
 
 /**

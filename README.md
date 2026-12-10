@@ -231,7 +231,7 @@ npm run registry:build
 `registry:build` regenerates the shadcn registry from the catalog. Run it after
 changing an interaction's `source.ts` and commit the regenerated `registry.json`,
 `registry/microkit/*.tsx`, `public/r/*.json` and
-`skills/microinteraction-polish/references/catalog.md` in the same change — they are
+`plugins/microkit/skills/microinteraction-polish/references/catalog.md` in the same change — they are
 build artifacts, and hand-editing them is how the installed code drifts from the
 code the site shows.
 

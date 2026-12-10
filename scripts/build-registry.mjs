@@ -169,7 +169,7 @@ writeFileSync(
  * maps situations to ids, so every id it names is checked against the catalog —
  * a renamed interaction fails the build instead of sending agents to a 404.
  */
-const SKILL_DIR = `${ROOT}/skills/microinteraction-polish`;
+const SKILL_DIR = `${ROOT}/plugins/microkit/skills/microinteraction-polish`;
 const EXPORT_RE = /^export (?:function|const) (\w+)/gm;
 
 const knownIds = new Set(interactionDefinitions.map((definition) => definition.id));
@@ -179,7 +179,7 @@ const unknownIds = [...skillSource.matchAll(/@microkit\/([a-z0-9-]+)/g)]
   .filter((id) => id !== "id" && !knownIds.has(id));
 if (unknownIds.length) {
   throw new Error(
-    `skills/microinteraction-polish/SKILL.md names interactions that do not exist: ${[...new Set(unknownIds)].join(", ")}`,
+    `plugins/microkit/skills/microinteraction-polish/SKILL.md names interactions that do not exist: ${[...new Set(unknownIds)].join(", ")}`,
   );
 }
 
