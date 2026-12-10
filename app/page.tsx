@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { forwardRef, useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent } from "react";
+import { forwardRef, useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent as ReactMouseEvent } from "react";
 import { Highlight, type Language, type PrismTheme } from "prism-react-renderer";
 import { MorphIcon } from "morphicons/react";
 import { track } from "@vercel/analytics";
@@ -179,8 +179,6 @@ export function Demo({ id, large = false }: { id: string; large?: boolean }) {
   );
 }
 
-const HERO_TUNNEL_HOME = { x: 18, y: 82 };
-
 /*
  * How far a press may travel and still count as a click on a card. Past this it
  * was a drag — scrubbing a preview, selecting text, a slipped pointer — and a
@@ -189,107 +187,12 @@ const HERO_TUNNEL_HOME = { x: 18, y: 82 };
  */
 const CARD_DRAG_SLOP = 3;
 
-function HeroTunnel() {
-  const gradientRef = useRef<SVGRadialGradientElement>(null);
-  const frameRef = useRef<number | null>(null);
-  const boundsRef = useRef<DOMRect | null>(null);
-  const currentRef = useRef({ ...HERO_TUNNEL_HOME });
-  const targetRef = useRef({ ...HERO_TUNNEL_HOME });
-  const trackingRef = useRef(false);
-
-  const animate = () => {
-    const current = currentRef.current;
-    const target = targetRef.current;
-    const easing = trackingRef.current ? 0.14 : 0.055;
-
-    current.x += (target.x - current.x) * easing;
-    current.y += (target.y - current.y) * easing;
-
-    const gradient = gradientRef.current;
-    if (gradient) {
-      gradient.setAttribute("cx", current.x.toFixed(2));
-      gradient.setAttribute("cy", current.y.toFixed(2));
-    }
-
-    if (Math.abs(target.x - current.x) > 0.04 || Math.abs(target.y - current.y) > 0.04) {
-      frameRef.current = requestAnimationFrame(animate);
-    } else {
-      current.x = target.x;
-      current.y = target.y;
-      frameRef.current = null;
-    }
-  };
-
-  const startAnimation = () => {
-    if (frameRef.current === null) frameRef.current = requestAnimationFrame(animate);
-  };
-
-  useEffect(() => () => {
-    if (frameRef.current !== null) cancelAnimationFrame(frameRef.current);
-  }, []);
-
-  const handlePointerEnter = (event: ReactPointerEvent<HTMLDivElement>) => {
-    boundsRef.current = event.currentTarget.getBoundingClientRect();
-    trackingRef.current = true;
-  };
-
-  const handlePointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
-    const bounds = boundsRef.current ?? event.currentTarget.getBoundingClientRect();
-    targetRef.current.x = Math.max(0, Math.min(100, ((event.clientX - bounds.left) / bounds.width) * 100));
-    targetRef.current.y = Math.max(0, Math.min(100, ((event.clientY - bounds.top) / bounds.height) * 100));
-    startAnimation();
-  };
-
-  /*
-   * The light stays where it was left. Sending it home on the way out made the
-   * artwork undo the one thing the reader had just done to it, and the return
-   * trip was the most visible movement on the page — a light drifting back to a
-   * corner nobody pointed at. HERO_TUNNEL_HOME is now only where it starts.
-   *
-   * The frame loop is left to finish the last few percent of travel to wherever
-   * the pointer was when it crossed the edge, so the light settles rather than
-   * stopping dead.
-   */
-  const handlePointerLeave = () => {
-    boundsRef.current = null;
-    trackingRef.current = false;
-    startAnimation();
-  };
-
-  return (
-    <div className="hero-arch" onPointerEnter={handlePointerEnter} onPointerMove={handlePointerMove} onPointerLeave={handlePointerLeave}>
-      <svg className="hero-tunnel-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-        <defs>
-          <radialGradient ref={gradientRef} id="hero-tunnel-gradient" gradientUnits="userSpaceOnUse" cx={HERO_TUNNEL_HOME.x} cy={HERO_TUNNEL_HOME.y} r="115">
-            {/*
-              * As paradas vêm de tokens porque este gradiente tem tema: ele
-              * desce da laranja da marca até a cor do próprio quadrado, e no
-              * tema claro esse destino é o oposto do que é no escuro. Um
-              * `stopColor` fixo aqui deixaria o túnel mergulhando no preto
-              * dentro de um quadrado branco.
-              */}
-            <stop offset="0" stopColor="var(--tunnel-0)"/>
-            <stop offset=".22" stopColor="var(--tunnel-1)"/>
-            <stop offset=".5" stopColor="var(--tunnel-2)"/>
-            <stop offset=".82" stopColor="var(--tunnel-3)"/>
-          </radialGradient>
-        </defs>
-        <rect x="1" y="1" width="98" height="98" rx="21.5"/>
-        <rect x="9" y="9" width="82" height="82" rx="18"/>
-        <rect x="17" y="17" width="66" height="66" rx="14.5"/>
-        <rect x="25" y="25" width="50" height="50" rx="11"/>
-        <rect x="33" y="33" width="34" height="34" rx="7.5"/>
-        <rect x="41" y="41" width="18" height="18" rx="4"/>
-      </svg>
-    </div>
-  );
-}
-
 /**
  * The hero, in two parts inside one border.
  *
- * `.hero-stage` is the picture — it carries the aspect ratio, the grid overlay,
- * the gradient and the container queries the slips and the copy size against.
+ * `.hero-stage` is the picture — it carries the grid overlay, the gradient and
+ * the container queries the slips, the copy and the skill recording size
+ * against. Its height follows its content now that it holds a recording.
  * The card around it is now just the frame and a column, so anything passed as
  * `children` lands under the picture and inside the same border.
  *
@@ -307,15 +210,17 @@ function HeroCard({ children }: { children?: React.ReactNode }) {
         a full-width overlay with a radial gradient whose centre moved every
         frame. That is a repaint of the whole card for a circle two hundred
         pixels across, on a page that has a WebGL field and forty-seven live
-        previews to draw first. The tunnel keeps its own tracking — it moves one
-        SVG gradient and repaints nothing else.
+        previews to draw first.
       */}
       <div className="hero-stage">
-        <div className="hero-copy">
-          <h2>Details Matter!</h2>
-          <p className="hero-description">{HERO_DESCRIPTION}</p>
+        <div className="hero-layout">
+          <div className="hero-copy">
+            <h2>Details Matter!</h2>
+            <p className="hero-description">{HERO_DESCRIPTION}</p>
+            <HeroSkill/>
+          </div>
+          <HeroDemo/>
         </div>
-        <div className="hero-figure" aria-hidden="true"><HeroTunnel/></div>
         <span className="hero-border-flash hero-border-flash-top" aria-hidden="true"/>
         <span className="hero-border-flash hero-border-flash-left" aria-hidden="true"/>
         <span className="grid-slip grid-slip-one" aria-hidden="true"/>
@@ -572,6 +477,132 @@ function StarCard() {
   );
 }
 
+/**
+ * The agent skill, inside the hero.
+ *
+ * The install line under the hero sells one component at a time. The skill
+ * sells the catalog as a whole: an agent audits a screen, finds where it gives
+ * no feedback, and installs the component that fixes each gap. So it sits with
+ * the pitch itself, under the description, and the picture beside it shows the
+ * promise kept: the same settings page before and after one prompt, recorded
+ * from a real run of the skill.
+ *
+ * "New · Agent skill" is the loudest thing in the hero on purpose — a solid
+ * brand pill, the only filled badge on the page.
+ */
+const SKILL_INSTALL_COMMAND = "npx skills add henriquegpb/microkit";
+
+/** Copies the skill's install command; `source` says which copy of it was used. */
+function useSkillCopy(source: "hero" | "topbar") {
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    await navigator.clipboard?.writeText(SKILL_INSTALL_COMMAND);
+    setCopied(true);
+    track("Skill command copied", { source });
+    setTimeout(() => setCopied(false), 1400);
+  };
+  return [copied, copy] as const;
+}
+
+/*
+ * The hero's skill row again, in the topbar, once the hero has scrolled away.
+ * It stays mounted so it can fade both ways; while hidden it is `inert`, so it
+ * is out of the tab order and the accessibility tree as well as out of sight.
+ */
+function TopbarSkill({ visible }: { visible: boolean }) {
+  const [copied, copyCommand] = useSkillCopy("topbar");
+  return (
+    <div className={`topbar-skill${visible ? " is-visible" : ""}`} inert={!visible}>
+      <span className="skill-new">New · Agent skill</span>
+      <div className="skill-command">
+        <code><span className="skill-command-runner">npx skills add </span>henriquegpb/microkit</code>
+        <button type="button" className="registry-copy" onClick={copyCommand} aria-label="Copy the command that installs the MicroKit agent skill">
+          <CopyGlyph done={copied} size={14}/>
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function HeroSkill() {
+  const [copied, copyCommand] = useSkillCopy("hero");
+
+  return (
+    <div className="hero-skill">
+      <p className="hero-skill-label">
+        <span className="skill-new">New · Agent skill</span>
+        {/* `submit-link` borrows the topbar Submit link's arrow, which leaves up
+            and to the right while a second one slides in behind it. */}
+        <a className="submit-link" href={`${REPO_URL}#use-with-your-coding-agent`} target="_blank" rel="noreferrer" onClick={()=>track("Skill docs clicked", { source: "hero" })}>
+          How it works
+          <span className="submit-link-icon" aria-hidden="true">
+            <ArrowRight className="submit-link-arrow submit-link-arrow-current" size={14} strokeWidth={2.2}/>
+            <ArrowRight className="submit-link-arrow submit-link-arrow-incoming" size={14} strokeWidth={2.2}/>
+          </span>
+        </a>
+      </p>
+      <div className="skill-command">
+        <code><span className="skill-command-runner">npx skills add </span>henriquegpb/microkit</code>
+        <button type="button" className="registry-copy" onClick={copyCommand} aria-label="Copy the command that installs the MicroKit agent skill">
+          <CopyGlyph done={copied}/>
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/*
+ * The recording only plays while it is on screen, and never on its own under
+ * reduced motion, where it shows its poster and native controls instead. It is
+ * dark in both themes: it shows a dark app, and the frame around it is what
+ * follows the theme. The captions are HTML above each half rather than burned
+ * into the video, so they stay crisp and never cover the interface they label.
+ */
+function HeroDemo() {
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setReducedMotion(query.matches);
+    sync();
+    query.addEventListener("change", sync);
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && !query.matches) video.play().catch(() => {});
+      else if (!entry.isIntersecting) video.pause();
+    }, { threshold: 0.35 });
+    observer.observe(video);
+    return () => { observer.disconnect(); query.removeEventListener("change", sync); };
+  }, []);
+
+  return (
+    <figure className="hero-demo">
+      <figcaption className="hero-demo-captions" aria-hidden="true">
+        <span>Before</span>
+        <span className="hero-demo-caption-after">One prompt with skill</span>
+      </figcaption>
+      <div className="hero-demo-frame">
+        <video
+          ref={videoRef}
+          src="/assets/brand/skill-before-after.mp4"
+          poster="/assets/brand/skill-before-after-poster.jpg"
+          width={1844}
+          height={800}
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          controls={reducedMotion}
+          aria-label="The same settings page before and after one prompt with the MicroKit skill: saving, adding seats and deleting the account"
+        />
+      </div>
+    </figure>
+  );
+}
+
 export default function Home() {
   const [category, setCategory] = useState("All");
   const [libraryView, setLibraryView] = useState<LibraryView>("all");
@@ -583,6 +614,16 @@ export default function Home() {
     return JSON.parse(localStorage.getItem("microkit-favorites") || "[]");
   });
   const [sidebar, setSidebar] = useState(true);
+  // True once the hero has scrolled out of view, which is when the topbar takes
+  // over its skill row.
+  const [heroGone, setHeroGone] = useState(false);
+  useEffect(() => {
+    const hero = document.querySelector(".hero-card");
+    if (!hero) return;
+    const observer = new IntersectionObserver(([entry]) => setHeroGone(!entry.isIntersecting));
+    observer.observe(hero);
+    return () => observer.disconnect();
+  }, []);
   const toggleFavorite = (id: string) => setFavorites(prev => { const next = prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id]; localStorage.setItem("microkit-favorites", JSON.stringify(next)); return next; });
   const filtered = useMemo(() => {
     const matches = interactions.filter(item => (libraryView !== "all" || category === "All" || item.category === category || (category === "Click feedback" && item.type === "Click")) && (framework === "All frameworks" || item.framework === framework) && `${item.name} ${item.category} ${item.type}`.toLowerCase().includes(query.toLowerCase()));
@@ -623,7 +664,7 @@ export default function Home() {
   const count = showingLibraries ? libraries.length : filtered.length;
   const heading = showingLibraries ? "Other libraries" : category === "All" ? GALLERY_HEADING : category;
 
-  return <div className={`app ${sidebar ? "" : "sidebar-is-collapsed"}`}><StructuredData schema={homeSchema}/><Header query={query} setQuery={setQuery}/><div className="shell"><Sidebar open={sidebar} toggle={()=>setSidebar(!sidebar)} choose={chooseCategory}/><div className="gallery-workspace"><HomeBackground/><div className="gallery-row"><main className="gallery-main"><HeroCard><RegistryCallout/></HeroCard><StarCard/><div className="gallery-header"><div>{/* The page's one h1, kept for the outline and for crawlers after the visible heading went: the hero already says what this page is. */}<h1 className="visually-hidden">{heading}</h1>{!showingLibraries && <Link className="gallery-index-link" href="/components">Browse all {interactions.length} as a list</Link>}</div><div className="gallery-controls"><label className="inline-search"><Icon name="search"/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Filter results" /></label>{!showingLibraries && <><select value={framework} onChange={e=>setFramework(e.target.value)}><option>All frameworks</option><option>React</option><option>CSS</option></select><select value={sort} onChange={e=>setSort(e.target.value)}><option>Newest</option><option>Popular</option><option>A–Z</option></select></>}</div></div><div className="active-filter"><span>{showingLibraries ? "Other libraries" : category === "All" ? "All components" : category}</span>{query && <button onClick={()=>setQuery("")}><Icon name="close"/> Clear search</button>}</div>{showingLibraries ? <section className="gallery-grid"><Glide items=".interaction-card" shapes=".card-info" className="card-glide" clip/>{libraries.map(library=><LibraryCard key={library.id} library={library}/>)}</section> : <section className="gallery-grid"><Glide items=".interaction-card" shapes=".card-info" className="card-glide" clip/>{filtered.map(item=><article className="interaction-card" key={item.id} onPointerDown={event=>{pressOrigin.current={x:event.clientX,y:event.clientY}}} onClick={event=>handleCardClick(event,item)}><div className="card-preview"><Demo id={item.id}/><FavoriteButton className={`favorite ${favorites.includes(item.id)?"saved":""}`} saved={favorites.includes(item.id)} label={`Save ${item.name}`} onClick={()=>toggleFavorite(item.id)}/></div><div className="card-info"><span className="card-title"><span className="card-title-row"><a className="card-link" href={`/components/${item.id}`}><h2>{item.name}</h2></a><CardCopyButton id={item.id} name={item.name}/></span><p>{item.category}</p></span><span className="card-meta"><span className="framework-label">{item.framework === "React" && <ReactMark/>}{item.framework}</span><span className="state-type" data-type={item.type}>{item.type}</span></span></div></article>)}</section>}{!count && <div className="empty"><Icon name="search" size={28}/><h2>{showingLibraries ? "No libraries found" : "No interactions found"}</h2><p>Try a different search or clear your filters.</p><button onClick={()=>{setQuery("");setCategory("All");setFramework("All frameworks")}}>Clear all filters</button></div>}<Faq/><HomeFootnote/></main><aside className="sponsors-rail"><SponsorCard/></aside></div></div></div></div>;
+  return <div className={`app ${sidebar ? "" : "sidebar-is-collapsed"}`}><StructuredData schema={homeSchema}/><Header query={query} setQuery={setQuery} skill={heroGone}/><div className="shell"><Sidebar open={sidebar} toggle={()=>setSidebar(!sidebar)} choose={chooseCategory}/><div className="gallery-workspace"><HomeBackground/><div className="gallery-row"><main className="gallery-main"><HeroCard><RegistryCallout/></HeroCard><StarCard/><div className="gallery-header"><div>{/* The page's one h1, kept for the outline and for crawlers after the visible heading went: the hero already says what this page is. */}<h1 className="visually-hidden">{heading}</h1>{!showingLibraries && <Link className="gallery-index-link" href="/components">Browse all {interactions.length} as a list</Link>}</div><div className="gallery-controls"><label className="inline-search"><Icon name="search"/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Filter results" /></label>{!showingLibraries && <><select value={framework} onChange={e=>setFramework(e.target.value)}><option>All frameworks</option><option>React</option><option>CSS</option></select><select value={sort} onChange={e=>setSort(e.target.value)}><option>Newest</option><option>Popular</option><option>A–Z</option></select></>}</div></div><div className="active-filter"><span>{showingLibraries ? "Other libraries" : category === "All" ? "All components" : category}</span>{query && <button onClick={()=>setQuery("")}><Icon name="close"/> Clear search</button>}</div>{showingLibraries ? <section className="gallery-grid"><Glide items=".interaction-card" shapes=".card-info" className="card-glide" clip/>{libraries.map(library=><LibraryCard key={library.id} library={library}/>)}</section> : <section className="gallery-grid"><Glide items=".interaction-card" shapes=".card-info" className="card-glide" clip/>{filtered.map(item=><article className="interaction-card" key={item.id} onPointerDown={event=>{pressOrigin.current={x:event.clientX,y:event.clientY}}} onClick={event=>handleCardClick(event,item)}><div className="card-preview"><Demo id={item.id}/><FavoriteButton className={`favorite ${favorites.includes(item.id)?"saved":""}`} saved={favorites.includes(item.id)} label={`Save ${item.name}`} onClick={()=>toggleFavorite(item.id)}/></div><div className="card-info"><span className="card-title"><span className="card-title-row"><a className="card-link" href={`/components/${item.id}`}><h2>{item.name}</h2></a><CardCopyButton id={item.id} name={item.name}/></span><p>{item.category}</p></span><span className="card-meta"><span className="framework-label">{item.framework === "React" && <ReactMark/>}{item.framework}</span><span className="state-type" data-type={item.type}>{item.type}</span></span></div></article>)}</section>}{!count && <div className="empty"><Icon name="search" size={28}/><h2>{showingLibraries ? "No libraries found" : "No interactions found"}</h2><p>Try a different search or clear your filters.</p><button onClick={()=>{setQuery("");setCategory("All");setFramework("All frameworks")}}>Clear all filters</button></div>}<Faq/><HomeFootnote/></main><aside className="sponsors-rail"><SponsorCard/></aside></div></div></div></div>;
 }
 
 /*
@@ -774,7 +815,7 @@ function FrameworkLinks({ active }: { active: FrameworkRoute | null }) {
   return <nav className="index-crosslinks" aria-label="Browse by framework"><span>Browse by framework</span>{routes.map(route => <Link key={route} href={`/components/${route}`}>{frameworkHeading(route)}</Link>)}</nav>;
 }
 
-function Header({ query, setQuery }: { query: string; setQuery: (x:string)=>void }) { return <header className="topbar"><nav><ThemeToggle/><a className="current submit-link" href="/submit" onClick={()=>track("Submit clicked")}><span>Submit</span><span className="submit-link-icon" aria-hidden="true"><ArrowRight className="submit-link-arrow submit-link-arrow-current" size={14} strokeWidth={2.2}/><ArrowRight className="submit-link-arrow submit-link-arrow-incoming" size={14} strokeWidth={2.2}/></span></a></nav><label className="global-search"><Icon name="search"/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search interactions"/><kbd>⌘ K</kbd></label><div className="top-actions"><a className="github" href={REPO_URL} target="_blank" rel="noreferrer" onClick={()=>track("Star on GitHub clicked", { source: "topbar" })}><span className="github-content"><Image className="github-mark" src="/assets/img/GitHub.svg" alt="" width={15} height={15}/><span className="github-label">Star on GitHub</span><span className="github-arrow" aria-hidden="true"><ArrowRight size={14} strokeWidth={2.2}/></span></span></a></div></header> }
+function Header({ query, setQuery, skill }: { query: string; setQuery: (x:string)=>void; skill?: boolean }) { return <header className="topbar"><nav>{skill !== undefined && <TopbarSkill visible={skill}/>}<ThemeToggle/><a className="current submit-link" href="/submit" onClick={()=>track("Submit clicked")}><span>Submit</span><span className="submit-link-icon" aria-hidden="true"><ArrowRight className="submit-link-arrow submit-link-arrow-current" size={14} strokeWidth={2.2}/><ArrowRight className="submit-link-arrow submit-link-arrow-incoming" size={14} strokeWidth={2.2}/></span></a></nav><label className="global-search"><Icon name="search"/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search interactions"/><kbd>⌘ K</kbd></label><div className="top-actions"><a className="github" href={REPO_URL} target="_blank" rel="noreferrer" onClick={()=>track("Star on GitHub clicked", { source: "topbar" })}><span className="github-content"><Image className="github-mark" src="/assets/img/GitHub.svg" alt="" width={15} height={15}/><span className="github-label">Star on GitHub</span><span className="github-arrow" aria-hidden="true"><ArrowRight size={14} strokeWidth={2.2}/></span></span></a></div></header> }
 
 function sponsorshipEmailHref(tier: string, price: string) {
   const subject = `MicroKit ${tier} sponsorship inquiry`;

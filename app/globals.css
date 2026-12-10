@@ -6,27 +6,47 @@
   background-position: -38px -24px, -38px -24px !important;
 }
 
-/* The grid starts 38px to the left, so flashes use that same coordinate system. */
-.grid-slip-one { left: calc(20% + 38px) !important; }
+/* The grid starts 38px to the left, so flashes use that same coordinate system.
+   Every flash stays out of the copy and the demo: the vertical ones only reach
+   through the stage's top or bottom padding, and the one horizontal flash runs
+   on the bottom grid row, which also sits inside that padding. */
+.grid-slip-one { left: calc(20% - 38px) !important; }
 .grid-slip-two { left: calc(70% - 38px) !important; }
 .grid-slip-three { left: calc(90% - 38px) !important; }
-.grid-slip-four { left: calc(40% - 38px) !important; }
+.grid-slip-four { left: calc(30% - 38px) !important; }
 .grid-slip-five { left: calc(60% - 38px) !important; }
 .hero-border-flash-top { left: calc(10% - 38px) !important; }
 
 .hero-stage { container-type: inline-size; }
-.grid-slip-one { height: 50% !important; }
-.grid-slip-one::before,
+.hero-layout,
+.hero-stage > .grid-slip { --hero-pad-y: clamp(40px, 3.6cqw, 54px); }
+@container (max-width: 880px) {
+  .hero-layout,
+  .hero-stage > .grid-slip { --hero-pad-y: 40px; }
+}
+.hero-stage > .grid-slip { height: calc(var(--hero-pad-y) - 12px) !important; }
+.grid-slip-two,
+.grid-slip-four {
+  top: 0 !important;
+  bottom: auto !important;
+  background: linear-gradient(to bottom, var(--blue), transparent) !important;
+}
+.grid-slip-one,
+.grid-slip-three,
+.grid-slip-five {
+  top: auto !important;
+  bottom: 0 !important;
+  background: linear-gradient(to top, var(--blue), transparent) !important;
+}
 .grid-slip-one::after {
   content: "";
   position: absolute;
-  left: 20cqw;
+  bottom: 24px;
+  left: 0;
   width: 20cqw;
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--blue), #f973166b, transparent);
+  background: linear-gradient(90deg, var(--blue), #f973166b, transparent);
 }
-.grid-slip-one::before { top: -24px; }
-.grid-slip-one::after { left: calc(20cqw + 42px); bottom: 24px; }
 
 /* Keep the hero copy legible without competing with the artwork on narrow screens. */
 @media (max-width: 680px) {
@@ -407,20 +427,23 @@ html::-webkit-scrollbar-thumb:hover{background:var(--text-dim)}
      the end state, which is also where the layer's overall strength is set. */
   animation:home-field-in 1.6s cubic-bezier(.22,1,.36,1) .12s both;
 }
-@keyframes home-field-in{from{opacity:0}to{opacity:.88}}
+/* .38 rather than full strength: the hero card carries its own orange (the
+   skill pill, the demo caption, the grid flashes), and at .88 the field behind
+   it was the loudest thing on the screen. */
+@keyframes home-field-in{from{opacity:0}to{opacity:.38}}
 /* The still counterpart of the shader, from the same three colours. */
 .home-field-still{position:absolute;inset:0;background:radial-gradient(120% 90% at 8% 0%,#8a3d0d55,#2e140429 45%,transparent 70%)}
-@media (prefers-reduced-motion:reduce){.home-field{animation:none;opacity:.88}}
+@media (prefers-reduced-motion:reduce){.home-field{animation:none;opacity:.38}}
 .sidebar-trigger{border:0;background:transparent}.sidebar-trigger:hover{border:0;background:transparent;color:var(--text)}
 .component-code{width:min(100%,1220px);min-width:0}.code-section{min-width:0}.code-snippet{max-width:100%;overflow-x:auto;overflow-y:hidden}.code-snippet pre{width:max-content;min-width:100%;overflow:visible}.snippet-line{white-space:pre;overflow-wrap:normal}
 .sponsor-cta { position:relative; display:flex; align-items:center; justify-content:center; gap:8px; width:100%; padding:13px; border-radius:11px; background:var(--blue); color:var(--brand-surface); font-size:14px; font-weight:700; text-decoration:none; transition:background .16s, transform .16s; }.sponsor-cta:hover { background:var(--brand-strong); }.sponsor-cta-icon{position:relative;display:grid;width:16px;height:18px;place-items:center;overflow:hidden}.sponsor-cta-arrow{position:absolute;transform:rotate(-45deg);transition:transform .42s cubic-bezier(.16,1,.3,1)}.sponsor-cta-arrow-incoming{transform:translate(-16px,12px) rotate(-45deg)}.sponsor-cta:hover .sponsor-cta-arrow-current,.sponsor-cta:focus-visible .sponsor-cta-arrow-current{transform:translate(16px,-12px) rotate(-45deg)}.sponsor-cta:hover .sponsor-cta-arrow-incoming,.sponsor-cta:focus-visible .sponsor-cta-arrow-incoming{transform:translate(0,0) rotate(-45deg)}
 .sponsor-secondary { position:relative; display:flex; align-items:center; justify-content:center; width:100%; margin-top:10px; padding:12px; border-radius:11px; border:1px solid var(--brand-line); color:#d7b596; font-size:13px; text-decoration:none; transition:border-color .16s, color .16s, background .16s; }.sponsor-secondary:hover { border-color:var(--blue); color:#ffce9f; background:#ffffff08; }
-.hero-card{border-color:var(--line-strong)}.hero-stage::before{z-index:0;transition:opacity .18s ease}.hero-stage::after{z-index:0}.hero-card:hover .hero-stage::before{background-image:linear-gradient(to right,var(--line-soft) 1px,transparent 1px),linear-gradient(to bottom,var(--line-soft) 1px,transparent 1px);opacity:.78}.hero-copy,.hero-figure{z-index:2}.grid-slip{z-index:1}.grid-slip-one{left:20%}.grid-slip-two{left:70%}.grid-slip-three{left:90%;right:auto}.grid-slip-four{left:40%;top:0;height:18%}.grid-slip-five{left:60%;right:auto;bottom:0;height:34%}.hero-border-flash{position:absolute;z-index:5;pointer-events:none}.hero-border-flash-top{top:-1px;left:10%;width:30%;height:2px;background:linear-gradient(90deg,transparent 0%,var(--blue) 16%,#f9731688 72%,transparent 100%)}.hero-border-flash-left{left:-1px;top:17%;width:2px;height:43%;background:linear-gradient(180deg,transparent 0%,var(--blue) 22%,#f9731670 78%,transparent 100%)}.hero-card:hover .hero-card:hover .grid-slip{opacity:.72}
+.hero-card{border-color:var(--line-strong)}.hero-stage::before{z-index:0;transition:opacity .18s ease}.hero-stage::after{z-index:0}.hero-card:hover .hero-stage::before{background-image:linear-gradient(to right,var(--line-soft) 1px,transparent 1px),linear-gradient(to bottom,var(--line-soft) 1px,transparent 1px);opacity:.78}.hero-copy,.hero-figure{z-index:2}.grid-slip{z-index:1}.grid-slip-one{left:20%}.grid-slip-two{left:calc(70% - 38px)}.grid-slip-three{left:90%;right:auto}.grid-slip-four{left:40%;top:0;height:18%}.grid-slip-five{left:60%;right:auto;bottom:0;height:34%}.hero-border-flash{position:absolute;z-index:5;pointer-events:none}.hero-border-flash-top{top:-1px;left:10%;width:30%;height:2px;background:linear-gradient(90deg,transparent 0%,var(--blue) 16%,#f9731688 72%,transparent 100%)}.hero-border-flash-left{left:-1px;top:17%;width:2px;height:43%;background:linear-gradient(180deg,transparent 0%,var(--blue) 22%,#f9731670 78%,transparent 100%)}.hero-card:hover .hero-card:hover .grid-slip{opacity:.72}
 @media (max-width:1180px){.sponsors-rail{display:none}}@media (max-width:1000px){.hero-stage{aspect-ratio:4.8 / 1}.hero-card{margin-bottom:52px}.hero-copy{width:62%;padding:clamp(25px,4vw,42px) 30px}.hero-copy h2{font-size:clamp(30px,5vw,40px)}.hero-description{font-size:17px}.hero-figure{width:55%}.hero-arch{right:6%;width:58%;height:78%}.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.topbar nav{display:none}.gallery-main,.playground-main{padding:28px 24px}.play-layout{grid-template-columns:1fr}.control-panel{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.control-title{grid-column:1/-1}.detail-info{gap:22px}.global-search{max-width:260px}}
 @media (max-width:680px){.topbar,.shell,.app.sidebar-is-collapsed .topbar,.app.sidebar-is-collapsed .shell{margin-left:0}.topbar{padding:0 12px;gap:10px}.sidebar-trigger{display:none}.global-search{margin-left:auto;max-width:none}.global-search input{display:none}.global-search{flex:none;width:32px;padding:0;justify-content:center}.global-search kbd{display:none}.github .github-label,.topbar nav{display:none}.top-actions .github{padding:0 8px}.sidebar{display:none}.gallery-main,.playground-main{padding:24px 14px 45px}.hero-stage{aspect-ratio:1.85 / 1}.hero-card{margin-bottom:44px;border-radius:11px}.hero-stage::before{background-size:calc(100% / 5) 100%,100% calc(100% / 2)}.hero-copy{width:85%;padding:35px 24px}.hero-copy h2{font-size:31px;letter-spacing:-1.5px}.hero-description{font-size:15px;line-height:1.33;margin-top:15px}.hero-figure{width:58%;opacity:.72}.hero-arch{top:-1px;right:-17%;width:77%;height:76%;border-radius:0 0 36px 36px}.gallery-header{display:block}.gallery-controls{margin-top:20px}.inline-search{flex:1}.gallery-controls select{max-width:106px}.gallery-grid{grid-template-columns:1fr;gap:11px}.card-preview{height:196px}.playground-heading{display:block}.header-actions{margin-top:18px}.play-layout{margin-top:12px}.canvas{height:350px}.canvas.mobile .demo{max-width:245px}.control-panel{grid-template-columns:1fr}.detail-info{grid-template-columns:1fr;gap:24px}.code-layout{grid-template-columns:1fr}.code-side{display:none}.crumb{margin-bottom:20px}.gallery-header h1,.playground-heading h1{font-size:25px}}
 
 /* Restored MicroKit interface refinements. */
-.hero-card{border-color:var(--line-strong)}.hero-stage::before{z-index:0;transition:opacity .18s ease}.hero-stage::after{z-index:0}.hero-card:hover .hero-stage::before{background-image:linear-gradient(to right,var(--line-soft) 1px,transparent 1px),linear-gradient(to bottom,var(--line-soft) 1px,transparent 1px);opacity:.78}.hero-copy,.hero-figure{z-index:2}.grid-slip{z-index:1}.grid-slip-one{left:calc(20% - 38px)!important}.grid-slip-two{left:70%}.grid-slip-three{left:90%;right:auto}.grid-slip-four{left:40%;top:0;height:18%}.grid-slip-five{left:60%;right:auto;bottom:0;height:34%}.hero-border-flash{position:absolute;z-index:5;pointer-events:none}.hero-border-flash-top{top:-1px;left:10%;width:30%;height:2px;background:linear-gradient(90deg,transparent 0%,var(--blue) 16%,#f9731688 72%,transparent 100%)}.hero-border-flash-left{left:-1px;top:17%;width:2px;height:43%;background:linear-gradient(180deg,transparent 0%,var(--blue) 22%,#f9731670 78%,transparent 100%)}/* The spotlight is a small box that moves, not a full-width one that is
+.hero-card{border-color:var(--line-strong)}.hero-stage::before{z-index:0;transition:opacity .18s ease}.hero-stage::after{z-index:0}.hero-card:hover .hero-stage::before{background-image:linear-gradient(to right,var(--line-soft) 1px,transparent 1px),linear-gradient(to bottom,var(--line-soft) 1px,transparent 1px);opacity:.78}.hero-copy,.hero-figure{z-index:2}.grid-slip{z-index:1}.grid-slip-one{left:calc(20% - 38px)!important}.grid-slip-two{left:calc(70% - 38px)}.grid-slip-three{left:90%;right:auto}.grid-slip-four{left:40%;top:0;height:18%}.grid-slip-five{left:60%;right:auto;bottom:0;height:34%}.hero-border-flash{position:absolute;z-index:5;pointer-events:none}.hero-border-flash-top{top:-1px;left:10%;width:30%;height:2px;background:linear-gradient(90deg,transparent 0%,var(--blue) 16%,#f9731688 72%,transparent 100%)}.hero-border-flash-left{left:-1px;top:17%;width:2px;height:43%;background:linear-gradient(180deg,transparent 0%,var(--blue) 22%,#f9731670 78%,transparent 100%)}/* The spotlight is a small box that moves, not a full-width one that is
    re-masked. The mask used to be a radial gradient whose centre was a variable
    updated on every pointer move, over an element covering the whole stage: the
    browser regenerated a 1460px-wide gradient and re-rastered the grid through
@@ -515,11 +538,6 @@ body.sponsors-document{height:auto;min-height:100%;overflow-x:hidden;overflow-y:
 .component-code .code-snippet pre{box-sizing:border-box;width:100%;max-width:100%;min-width:0}
 
 /* One shared SVG gradient keeps the tunnel responsive without repainting six CSS gradients. */
-.hero-arch{top:-50%;right:10%;width:53%;height:auto;aspect-ratio:1;transform:none;overflow:hidden;isolation:isolate;border-radius:22%;background:var(--arch);box-shadow:0 20px 60px light-dark(#14181e29, #0008)}
-.hero-tunnel-svg{display:block;width:100%;height:100%;overflow:visible}
-.hero-tunnel-svg rect{fill:none;stroke:url(#hero-tunnel-gradient);stroke-width:2px;vector-effect:non-scaling-stroke}
-@media (max-width:1000px){.hero-arch{top:-50%;right:6%;width:58%;height:auto}}
-@media (max-width:680px){.hero-arch{top:-50%;right:-17%;width:77%;height:auto;border-radius:22%}}
 
 .play-tabs{--play-tab-width:66px;--play-tab-gap:18px;position:relative;gap:var(--play-tab-gap)}
 .play-tabs::after{content:"";position:absolute;bottom:-1px;left:0;width:var(--play-tab-width);height:2px;border-radius:999px;background:var(--blue);transform:translateX(0);transition:transform .34s cubic-bezier(.16,1,.3,1);pointer-events:none}
@@ -1045,6 +1063,61 @@ a.card-info:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
   .star-card:hover .star-spark{animation:none}
   .star-card:hover .star-card-glyph{transform:none}
   .star-card-glyph,.star-cta-mark,.star-cta-arrow,.star-cta-label{transition-duration:.01ms}
+}
+
+/* The hero, with the agent skill in it. The stage used to be a fixed 4.75:1
+   picture with the copy on the left and the tunnel absolutely placed on the
+   right. It now holds a command and a recording, so its height follows its
+   content; the grid, the slips and the border flashes are all placed in
+   percentages of the stage and follow it. The layout lives in a wrapper
+   because the stage is the size container, and a container cannot query
+   itself: under 880px of stage the recording drops below the copy. */
+.hero-card .hero-stage{aspect-ratio:auto}
+.hero-layout{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(48%,640px));align-items:center;gap:clamp(28px,4cqw,64px);padding:var(--hero-pad-y) clamp(24px,3cqw,46px) var(--hero-pad-y) clamp(34px,6cqw,104px)}
+.hero-layout .hero-copy{width:auto;height:auto;padding:0}
+@container (max-width:880px){
+  .hero-layout{grid-template-columns:minmax(0,1fr);padding:var(--hero-pad-y) clamp(26px,5cqw,42px)}
+}
+
+.hero-skill{display:flex;flex-direction:column;align-items:flex-start;gap:10px;max-width:520px;margin-top:clamp(20px,2cqw,30px)}
+.hero-skill-label{display:flex;flex-wrap:wrap;align-items:center;gap:6px 9px;margin:0;color:var(--text-2);font-size:13.5px;line-height:1.4}
+.hero-skill-label a{display:inline-flex;align-items:center;gap:4px;color:var(--text-2);text-decoration:none;transition:color .2s ease}
+.hero-skill-label a:hover,.hero-skill-label a:focus-visible{color:var(--text)}
+.hero-skill-label a:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:3px}
+.skill-new{position:relative;overflow:hidden;display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;background:var(--blue);color:#1a0f07;font:600 11px var(--font-geist-mono,monospace);letter-spacing:.08em;text-transform:uppercase;box-shadow:0 0 0 1px #f9731640,0 0 18px 1px #f9731640}
+.skill-new::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,#ffffffb3 50%,transparent 70%);transform:translateX(-120%);animation:skill-new-sheen 4.5s cubic-bezier(.4,0,.2,1) 1.2s infinite}
+@keyframes skill-new-sheen{0%{transform:translateX(-120%)}22%,100%{transform:translateX(120%)}}
+.skill-command{display:flex;align-items:center;gap:12px;width:100%;max-width:420px;border:1px solid var(--line);border-radius:9px;background:var(--surface);padding:6px 6px 6px 12px}
+/* The same row in the topbar, shown once the hero has scrolled away. Hiding
+   waits for the fade before turning `visibility` off; showing turns it on at
+   once. The command keeps its full text, so narrow topbars drop the row. */
+.topbar-skill{display:flex;align-items:center;gap:10px;margin-right:6px;opacity:0;transform:translateY(-8px);filter:blur(4px);visibility:hidden;pointer-events:none;transition:opacity .28s ease,transform .4s cubic-bezier(.16,1,.3,1),filter .28s ease,visibility 0s linear .28s}
+.topbar-skill.is-visible{opacity:1;transform:none;filter:blur(0);visibility:visible;pointer-events:auto;transition:opacity .4s ease,transform .55s cubic-bezier(.16,1,.3,1),filter .4s ease,visibility 0s}
+.topbar-skill .skill-command{width:auto;max-width:none;height:var(--control-h);padding:0 4px 0 12px;gap:10px;border-radius:8px}
+@media (max-width:1100px){.topbar-skill{display:none}}
+@media (prefers-reduced-motion:reduce){.topbar-skill,.topbar-skill.is-visible{transform:none;filter:none}}
+.skill-command code{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text);font:12px var(--font-geist-mono,monospace)}
+.skill-command-runner{color:var(--muted)}
+
+.hero-demo{margin:0;min-width:0}
+.hero-demo-captions{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:8px;font:500 11px var(--font-geist-mono,monospace);letter-spacing:.02em}
+.hero-demo-captions span{justify-self:start;white-space:nowrap;padding:3px 8px;border-radius:999px;color:var(--text-2);background:var(--surface2);border:1px solid var(--line)}
+.hero-demo-captions .hero-demo-caption-after{color:#1a0f07;background:var(--blue);border-color:var(--blue)}
+.hero-demo-frame{overflow:hidden;border:1px solid var(--line);border-radius:12px;background:#0a0a0a;aspect-ratio:1844/800;box-shadow:0 20px 60px light-dark(#14181e29,#0008)}
+.hero-demo-frame video{display:block;width:100%;height:100%;object-fit:cover}
+
+/* The rules at the top of this file squeeze the copy for narrow screens to
+   leave room for the old artwork beside it. The artwork is below it now. */
+@media (max-width:680px){
+  .hero-layout .hero-copy{padding:0!important}
+  .hero-layout .hero-description{max-width:none!important}
+  .hero-demo-captions{font-size:10px}
+  .hero-demo-captions span{padding:2px 7px}
+  .skill-command{max-width:none}
+}
+@media (prefers-reduced-motion: reduce){
+  .skill-new::after{animation:none}
+  .hero-skill-label .submit-link-arrow{transition:none}
 }
 
 /* Other libraries — cards that link out instead of opening a playground. The

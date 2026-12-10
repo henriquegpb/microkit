@@ -67,7 +67,7 @@ export function registryInstallCommand(id: string, manager: PackageManager) {
  * constant.
  */
 export const HERO_DESCRIPTION =
-  "MicroKit UI is a component library for developers who care about the experience behind every interaction.";
+  "A component library for developers who care about every interaction.";
 export const GALLERY_HEADING = "Explore micro interactions";
 
 /**

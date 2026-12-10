@@ -1,0 +1,24 @@
+{
+  "name": "microkit",
+  "owner": {
+    "name": "Henrique Barone",
+    "url": "https://github.com/henriquegpb"
+  },
+  "metadata": {
+    "description": "Agent skills from MicroKit UI, the open source shadcn registry of microinteractions",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "microkit",
+      "description": "Audit a React interface for missing interaction feedback and fix each gap with an accessible, reduced-motion aware component from the @microkit shadcn registry.",
+      "source": "./",
+      "strict": false,
+      "homepage": "https://microkit.co",
+      "repository": "https://github.com/henriquegpb/microkit",
+      "license": "MIT",
+      "keywords": ["microinteractions", "animation", "shadcn", "react", "tailwindcss", "ui"],
+      "skills": ["./skills/microinteraction-polish"]
+    }
+  ]
+}

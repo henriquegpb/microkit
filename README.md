@@ -43,8 +43,9 @@ MicroKit is built for copying and learning from the source—not for hiding inte
 
 ## Features
 
-- **50 interactive components** with dedicated preview pages
+- **59 interactive components** with dedicated preview pages
 - **One-command install** through the shadcn CLI, or copy the source by hand
+- **An agent skill** that audits your UI and installs the right interaction
 - **JavaScript and TypeScript** implementations
 - **CSS and Tailwind** styling variants
 - **Live previews** for testing every interaction before copying
@@ -94,6 +95,27 @@ npx shadcn@latest add henriquegpb/microkit/cursor-edge-glow-button
 ```
 
 </details>
+
+## Use with your coding agent
+
+MicroKit ships an agent skill, **microinteraction-polish**. Ask your agent to
+polish a screen and it audits the interface for missing feedback: async buttons
+with no pending or success state, deletes with no safeguard, tabs that jump,
+numbers that snap. It proposes a fix for each gap, installs the matching
+`@microkit` component and wires it to your real actions and design tokens.
+
+```bash
+npx skills add henriquegpb/microkit
+```
+
+In Claude Code you can also install it as a plugin:
+
+```text
+/plugin marketplace add henriquegpb/microkit
+/plugin install microkit@microkit
+```
+
+Then ask something like *"polish the interactions on the settings page"*.
 
 ## Copying by hand
 
@@ -208,7 +230,8 @@ npm run registry:build
 
 `registry:build` regenerates the shadcn registry from the catalog. Run it after
 changing an interaction's `source.ts` and commit the regenerated `registry.json`,
-`registry/microkit/*.tsx` and `public/r/*.json` in the same change — they are
+`registry/microkit/*.tsx`, `public/r/*.json` and
+`skills/microinteraction-polish/references/catalog.md` in the same change — they are
 build artifacts, and hand-editing them is how the installed code drifts from the
 code the site shows.
 

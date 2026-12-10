@@ -15,7 +15,7 @@
  * Every field below is derived from `definitions.ts`, for the same reason: a
  * hand-written registry.json would be forty-three more things to keep in sync.
  */
-import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { registerHooks } from "node:module";
 import { dirname, resolve } from "node:path";
 import { existsSync } from "node:fs";
@@ -160,6 +160,62 @@ writeFileSync(
     null,
     2,
   )}\n`,
+);
+
+/*
+ * The agent skill's catalog is generated here for the same reason the registry
+ * is: it is the list an agent chooses from, and a hand-kept copy would stop
+ * naming the newest interactions the day they land. The hand-written SKILL.md
+ * maps situations to ids, so every id it names is checked against the catalog —
+ * a renamed interaction fails the build instead of sending agents to a 404.
+ */
+const SKILL_DIR = `${ROOT}/skills/microinteraction-polish`;
+const EXPORT_RE = /^export (?:function|const) (\w+)/gm;
+
+const knownIds = new Set(interactionDefinitions.map((definition) => definition.id));
+const skillSource = readFileSync(`${SKILL_DIR}/SKILL.md`, "utf8");
+const unknownIds = [...skillSource.matchAll(/@microkit\/([a-z0-9-]+)/g)]
+  .map((match) => match[1])
+  .filter((id) => id !== "id" && !knownIds.has(id));
+if (unknownIds.length) {
+  throw new Error(
+    `skills/microinteraction-polish/SKILL.md names interactions that do not exist: ${[...new Set(unknownIds)].join(", ")}`,
+  );
+}
+
+const catalogSections = Object.keys(CATEGORY_TAG).map((category) => {
+  const entries = interactionDefinitions
+    .filter((definition) => definition.category === category)
+    .map((definition) => {
+      const source = definition.tailwindCode.trim();
+      const exports = [...source.matchAll(EXPORT_RE)].map((match) => `\`${match[1]}\``);
+      const dependencies = dependenciesOf(source, definition.id);
+      return [
+        `### ${definition.name}`,
+        "",
+        definition.description,
+        "",
+        `- Install: \`npx shadcn@latest add @microkit/${definition.id}\``,
+        `- Exports: ${exports.join(", ")}`,
+        `- Trigger: ${definition.type} · Dependencies: ${dependencies.length ? dependencies.map((name) => `\`${name}\``).join(", ") : "none"}`,
+        `- Preview: https://microkit.co/components/${definition.id}`,
+      ].join("\n");
+    });
+  return `## ${category}\n\n${entries.join("\n\n")}`;
+});
+
+mkdirSync(`${SKILL_DIR}/references`, { recursive: true });
+writeFileSync(
+  `${SKILL_DIR}/references/catalog.md`,
+  `${[
+    "# MicroKit catalog",
+    "",
+    `Generated from the registry by \`npm run registry:build\`; do not edit by hand. ${interactionDefinitions.length} interactions, each installed to \`components/microkit/<id>.tsx\`. "Trigger" is the input the interaction responds to. The exports list the component and, when there is one, the demo wrapper that shows how it is meant to be used.`,
+    "",
+    ...catalogSections.map((section) => `${section}\n`),
+  ]
+    .join("\n")
+    .trimEnd()}\n`,
 );
 
 const withDependencies = items.filter((item) => item.dependencies).length;
