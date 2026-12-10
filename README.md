@@ -108,6 +108,18 @@ numbers that snap. It proposes a fix for each gap, installs the matching
 npx skills add henriquegpb/microkit
 ```
 
+To install it for one agent, name it with `-a`. Each of these puts the skill in
+`.agents/skills/microinteraction-polish/` in your project, where that agent
+reads project skills:
+
+```bash
+npx skills add henriquegpb/microkit -a github-copilot  # GitHub Copilot
+npx skills add henriquegpb/microkit -a codex           # Codex
+npx skills add henriquegpb/microkit -a opencode        # OpenCode
+npx skills add henriquegpb/microkit -a gemini-cli      # Gemini CLI
+npx skills add henriquegpb/microkit -a antigravity     # Google Antigravity
+```
+
 In Claude Code you can also install it as a plugin:
 
 ```text

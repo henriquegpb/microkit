@@ -11,7 +11,7 @@ that shows it is working, the delete that asks you to mean it, the tab whose
 highlight travels instead of teleporting. This skill finds the places where an
 interface gives no such response, and fills them with components from
 [MicroKit](https://microkit.co), an open source shadcn registry of 59
-interactions. Each one ships accessible, reduced-motion aware and copy-owned:
+interactions. Each one ships accessible and copy-owned:
 the CLI writes the source into the project and nothing is added to the
 dependency tree but what the component itself imports.
 
