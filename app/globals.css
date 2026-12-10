@@ -1312,3 +1312,14 @@ a.card-info:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
 .card-copy:hover { color: var(--text); background: var(--surface3); }
 .card-copy[data-copied] { color: var(--text); }
 .card-copy:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
+
+/* /privacy: plain prose, no app shell. */
+.legal-page{max-width:680px;margin:0 auto;padding:56px 24px 96px;color:var(--text-2);font-size:15px;line-height:1.65}
+.legal-page h1{margin:28px 0 4px;color:var(--text);font-size:34px;font-weight:500;letter-spacing:-1.2px}
+.legal-page h2{margin:36px 0 8px;color:var(--text);font-size:18px;font-weight:500;letter-spacing:-.3px}
+.legal-page p{margin:0 0 14px}
+.legal-page a{color:var(--text);text-decoration:underline;text-underline-offset:3px}
+.legal-page code{font:13px var(--font-geist-mono,monospace);color:var(--text)}
+.legal-updated{color:var(--muted);font-size:13px}
+.legal-page .legal-back{color:var(--muted);font-size:13px;text-decoration:none}
+.legal-page .legal-back:hover{color:var(--text)}

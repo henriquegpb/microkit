@@ -20,5 +20,6 @@
   ],
   "skills": "./skills/",
   "supportUrl": "https://github.com/henriquegpb/microkit/issues",
-  "documentationUrl": "https://github.com/henriquegpb/microkit#use-with-your-coding-agent"
+  "documentationUrl": "https://github.com/henriquegpb/microkit#use-with-your-coding-agent",
+  "privacyPolicyUrl": "https://microkit.co/privacy"
 }
