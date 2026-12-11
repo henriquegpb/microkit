@@ -19,17 +19,18 @@
 /**
  * The TypeScript variant, minus the TypeScript.
  *
- * Deliberately three replacements rather than a real transform: the catalog's
- * type annotations are narrow enough to enumerate — an imported type, one event
- * parameter, a generic on `useRef` — and a parser would be a dependency bigger
- * than everything it is here to strip. A new annotation shape means a new line
+ * Deliberately a few replacements rather than a real transform: the catalog's
+ * type annotations are narrow enough to enumerate — an imported type, a React
+ * event parameter, a generic on `useRef` or `useState` — and a parser would be a
+ * dependency bigger than everything it is here to strip. A new annotation shape means a new line
  * in this function, which is the cost of not carrying a compiler.
  */
 export function toJavaScript(source: string) {
   return source
     .replace(/^import type[^\n]*\n/gm, "")
-    .replace(/: ReactPointerEvent<HTMLButtonElement>/g, "")
-    .replace(/\buseRef<[^>]+>/g, "useRef");
+    .replace(/: React(?:Pointer|Keyboard|Mouse|Drag|Change|Focus|Form|Clipboard)Event<HTML\w*Element>/g, "")
+    .replace(/\buseRef<(?:[^<>]|<[^<>]*>)+>/g, "useRef")
+    .replace(/\buseState<(?:[^<>()]|<[^<>()]*>)+>\(/g, "useState(");
 }
 
 /**

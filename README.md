@@ -43,7 +43,7 @@ MicroKit is built for copying and learning from the source—not for hiding inte
 
 ## Features
 
-- **59 interactive components** with dedicated preview pages
+- **68 interactive components** with dedicated preview pages
 - **One-command install** through the shadcn CLI, or copy the source by hand
 - **An agent skill** that audits your UI and installs the right interaction
 - **JavaScript and TypeScript** implementations

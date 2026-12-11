@@ -12,7 +12,7 @@ export function generateStaticParams() {
 /**
  * Two balanced lines, split on a word boundary.
  *
- * Component names run from "Focus Field" to "Staggered Letter Glow Button", so
+ * Component names run from "Stacking Toasts" to "Staggered Letter Glow Button", so
  * a fixed break would leave one of them ragged. The split point is the gap that
  * comes closest to halving the string, which for a two-word name means it stays
  * on one line and for a four-word name breaks in the middle.

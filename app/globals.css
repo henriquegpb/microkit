@@ -1127,6 +1127,8 @@ a.card-info:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
 /* Other libraries — cards that link out instead of opening a playground. The
    preview is the library demonstrating itself, so it gets the full card face. */
 .library-card .card-preview{display:grid;place-items:center}
+/* Room at the card's edges for previews that fill their container — fields, lists, dropzones — so they never touch the border. The trio is exactly as wide as a card and would wrap. */
+.card-preview .demo:not(:has(> .theme-switch-trio)){padding-inline:16px}
 .library-card .card-info:hover{background:var(--surface2)}
 .library-badge{position:absolute;top:10px;left:10px;color:#f5c9a8;background:var(--brand-surface);border:1px solid var(--brand-surface-3);font:10px var(--font-geist-mono,monospace);padding:3px 5px;border-radius:3px}
 .library-card .card-meta span{white-space:nowrap}

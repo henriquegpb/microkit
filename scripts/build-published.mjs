@@ -26,9 +26,8 @@ const INTERACTIONS = `${ROOT}/components/interactions`;
 
 /*
  * The id is read out of the definition rather than taken from the directory
- * name. They usually match and sometimes do not — `focus-input/` holds an
- * interaction whose name is Focus Field — and the id is what every URL, every
- * registry item and every feed entry is keyed on.
+ * name. They match today, but nothing enforces it, and the id is what every
+ * URL, every registry item and every feed entry is keyed on.
  */
 const ID_RE = /\bid:\s*"([^"]+)"/;
 

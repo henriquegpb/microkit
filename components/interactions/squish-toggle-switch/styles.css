@@ -1,0 +1,96 @@
+.squish-toggle,
+.squish-toggle * {
+  box-sizing: border-box;
+}
+
+.squish-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  color: light-dark(#14181e, #f2f4f6);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -.01em;
+  line-height: 1;
+}
+
+.squish-toggle__label {
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.squish-toggle__switch {
+  appearance: none;
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  width: 52px;
+  height: 30px;
+  border: 0;
+  border-radius: 999px;
+  background: light-dark(#dfe3ea, #2b2f36);
+  padding: 3px;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .3s cubic-bezier(.16, 1, .3, 1);
+}
+
+@media (hover: hover) {
+  .squish-toggle__switch[aria-checked="false"]:hover {
+    background: light-dark(#d2d7df, #353a42);
+  }
+}
+
+.squish-toggle__switch[aria-checked="true"] {
+  background: #f97316;
+}
+
+.squish-toggle__switch:focus-visible {
+  outline: 2px solid #f97316;
+  outline-offset: 3px;
+}
+
+.squish-toggle__thumb {
+  display: block;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .2), 0 3px 8px rgba(0, 0, 0, .12);
+  transition:
+    width .45s cubic-bezier(.34, 1.56, .64, 1),
+    transform .45s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.squish-toggle__switch[aria-checked="true"] .squish-toggle__thumb {
+  transform: translateX(22px);
+}
+
+.squish-toggle__switch[data-pressed="true"] .squish-toggle__thumb {
+  width: 30px;
+  transition:
+    width .2s cubic-bezier(.16, 1, .3, 1),
+    transform .2s cubic-bezier(.16, 1, .3, 1);
+}
+
+.squish-toggle__switch[aria-checked="true"][data-pressed="true"] .squish-toggle__thumb {
+  transform: translateX(16px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .squish-toggle__switch[data-pressed="true"] .squish-toggle__thumb {
+    width: 24px;
+  }
+
+  .squish-toggle__switch[aria-checked="true"][data-pressed="true"] .squish-toggle__thumb {
+    transform: translateX(22px);
+  }
+
+  .squish-toggle__thumb,
+  .squish-toggle__switch[data-pressed="true"] .squish-toggle__thumb {
+    transition: none;
+  }
+}

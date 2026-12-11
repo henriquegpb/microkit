@@ -67,8 +67,9 @@ const CATEGORY_TAG = {
   Inputs: "input",
   Navigation: "navigation",
   "Data display": "data-display",
+  Status: "status",
 };
-const TYPE_TAG = { Hover: "hover", Focus: "focus", Click: "click", Drag: "drag", Scroll: "scroll" };
+const TYPE_TAG = { Hover: "hover", Focus: "focus", Click: "click", Drag: "drag", Scroll: "scroll", Typing: "typing", Load: "loading" };
 
 /*
  * Declared dependencies are read from the code being shipped, not from the

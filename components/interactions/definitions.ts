@@ -1,7 +1,6 @@
 import type { Interaction } from "@/content/interactions/types";
 import { definition as CursorEdgeGlowButtonDefinition } from "./cursor-edge-glow-button/definition";
 import { definition as CursorFollowShareButtonDefinition } from "./cursor-follow-share-button/definition";
-import { definition as FocusFieldDefinition } from "./focus-input/definition";
 import { definition as ExpandingContactButtonDefinition } from "./expanding-contact-button/definition";
 import { definition as ContactRevealButtonDefinition } from "./contact-reveal-button/definition";
 import { definition as ContactDetailsRevealDefinition } from "./contact-details-reveal/definition";
@@ -59,12 +58,31 @@ import { definition as RollingNumberStepperDefinition } from "./rolling-number-s
 import { definition as ThemeSwitchTrioDefinition } from "./theme-switch-trio/definition";
 import { definition as CompleteSpinnerButtonDefinition } from "./complete-spinner-button/definition";
 
+import { definition as CopyConfirmButtonDefinition } from "./copy-confirm-button/definition";
+import { definition as ShakeErrorFieldDefinition } from "./shake-error-field/definition";
+import { definition as PasswordStrengthFieldDefinition } from "./password-strength-field/definition";
+import { definition as StackingToastsDefinition } from "./stacking-toasts/definition";
+import { definition as AutosaveStatusDefinition } from "./autosave-status/definition";
+import { definition as SkeletonRevealDefinition } from "./skeleton-reveal/definition";
+import { definition as UploadDropzoneDefinition } from "./upload-dropzone/definition";
+import { definition as NotificationBadgeBellDefinition } from "./notification-badge-bell/definition";
+import { definition as SquishToggleSwitchDefinition } from "./squish-toggle-switch/definition";
+import { definition as DragReorderListDefinition } from "./drag-reorder-list/definition";
 export const interactionDefinitions: Interaction[] = [
   CursorEdgeGlowButtonDefinition,
   ThemeSwitchTrioDefinition,
   CompleteSpinnerButtonDefinition,
+  CopyConfirmButtonDefinition,
+  ShakeErrorFieldDefinition,
+  PasswordStrengthFieldDefinition,
+  StackingToastsDefinition,
+  AutosaveStatusDefinition,
+  SkeletonRevealDefinition,
+  UploadDropzoneDefinition,
+  NotificationBadgeBellDefinition,
+  SquishToggleSwitchDefinition,
+  DragReorderListDefinition,
   CursorFollowShareButtonDefinition,
-  FocusFieldDefinition,
   HoldToDeleteButtonDefinition,
   FuseUndoButtonDefinition,
   ProgressRingCheckDefinition,

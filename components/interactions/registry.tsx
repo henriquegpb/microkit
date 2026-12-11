@@ -3,7 +3,6 @@
 import type { ComponentType } from "react";
 import { CursorEdgeGlowButton } from "./cursor-edge-glow-button/component";
 import { CursorFollowShareButton } from "./cursor-follow-share-button/component";
-import { FocusField } from "./focus-input/component";
 import { ExpandingContactButton } from "./expanding-contact-button/component";
 import { ContactRevealButton } from "./contact-reveal-button/component";
 import { ContactDetailsReveal } from "./contact-details-reveal/component";
@@ -61,12 +60,31 @@ import { RollingNumberStepper } from "./rolling-number-stepper/component";
 import { ThemeSwitchTrio } from "./theme-switch-trio/component";
 import { CompleteSpinnerButton } from "./complete-spinner-button/component";
 
+import { CopyConfirmButton } from "./copy-confirm-button/component";
+import { ShakeErrorField } from "./shake-error-field/component";
+import { PasswordStrengthField } from "./password-strength-field/component";
+import { StackingToasts } from "./stacking-toasts/component";
+import { AutosaveStatus } from "./autosave-status/component";
+import { SkeletonReveal } from "./skeleton-reveal/component";
+import { UploadDropzone } from "./upload-dropzone/component";
+import { NotificationBadgeBell } from "./notification-badge-bell/component";
+import { SquishToggleSwitch } from "./squish-toggle-switch/component";
+import { DragReorderList } from "./drag-reorder-list/component";
 const interactionComponents: Record<string, ComponentType> = {
+  "copy-confirm-button": CopyConfirmButton,
+  "shake-error-field": ShakeErrorField,
+  "password-strength-field": PasswordStrengthField,
+  "stacking-toasts": StackingToasts,
+  "autosave-status": AutosaveStatus,
+  "skeleton-reveal": SkeletonReveal,
+  "upload-dropzone": UploadDropzone,
+  "notification-badge-bell": NotificationBadgeBell,
+  "squish-toggle-switch": SquishToggleSwitch,
+  "drag-reorder-list": DragReorderList,
   "theme-switch-trio": ThemeSwitchTrio,
   "complete-spinner-button": CompleteSpinnerButton,
   "cursor-edge-glow-button": CursorEdgeGlowButton,
   "cursor-follow-share-button": CursorFollowShareButton,
-  "focus-input": FocusField,
   "scrub-number-field": ScrubNumberField,
   "hold-to-delete-button": HoldToDeleteButton,
   "bounce-checkbox": BounceCheckboxList,

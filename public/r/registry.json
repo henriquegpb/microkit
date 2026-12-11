@@ -64,6 +64,225 @@
       ]
     },
     {
+      "name": "copy-confirm-button",
+      "type": "registry:component",
+      "title": "Copy Confirm Button",
+      "description": "A command pill whose copy button writes to the clipboard and answers in place: the button floods orange, the copy icon pops into a check and \"Copied\" rolls up over \"Copy\", then it all settles back, with every repeat click replaying the check and restarting the wait.",
+      "author": "henriquegpb <https://github.com/henriquegpb>",
+      "categories": [
+        "button",
+        "click"
+      ],
+      "docs": "Live preview and the CSS, JavaScript and Tailwind variants: https://microkit.co/components/copy-confirm-button",
+      "dependencies": [
+        "lucide",
+        "morphicons"
+      ],
+      "files": [
+        {
+          "path": "registry/microkit/copy-confirm-button.tsx",
+          "type": "registry:component",
+          "target": "@components/microkit/copy-confirm-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "shake-error-field",
+      "type": "registry:component",
+      "title": "Shake Error Field",
+      "description": "An email field that shakes its head at an invalid address: the pill jolts side to side and settles, its ring turns red and a hint slides in underneath, then everything calms the moment you start typing again and a valid address turns the button into a green check.",
+      "author": "henriquegpb <https://github.com/henriquegpb>",
+      "categories": [
+        "input",
+        "click"
+      ],
+      "docs": "Live preview and the CSS, JavaScript and Tailwind variants: https://microkit.co/components/shake-error-field",
+      "dependencies": [
+        "lucide",
+        "morphicons"
+      ],
+      "files": [
+        {
+          "path": "registry/microkit/shake-error-field.tsx",
+          "type": "registry:component",
+          "target": "@components/microkit/shake-error-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "password-strength-field",
+      "type": "registry:component",
+      "title": "Password Strength Field",
+      "description": "A password field whose four-segment meter fills one bar at a time as you type, warming from red through amber and orange to green, while a checklist of rules ticks each one off with a small springy check and an eye button reveals what you typed.",
+      "author": "henriquegpb <https://github.com/henriquegpb>",
+      "categories": [
+        "input",
+        "typing"
+      ],
+      "docs": "Live preview and the CSS, JavaScript and Tailwind variants: https://microkit.co/components/password-strength-field",
+      "dependencies": [
+        "lucide",
+        "morphicons"
+      ],
+      "files": [
+        {
+          "path": "registry/microkit/password-strength-field.tsx",
+          "type": "registry:component",
+          "target": "@components/microkit/password-strength-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "stacking-toasts",
+      "type": "registry:component",
+      "title": "Stacking Toasts",
+      "description": "Toasts that spring up from below and settle into a deck, older ones shrinking and peeking out behind the newest; tap, focus or hover fans them into a list and pauses their timers, and each one can be swiped sideways or closed to dismiss it.",
+      "author": "henriquegpb <https://github.com/henriquegpb>",
+      "categories": [
+        "status",
+        "click"
+      ],
+      "docs": "Live preview and the CSS, JavaScript and Tailwind variants: https://microkit.co/components/stacking-toasts",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/microkit/stacking-toasts.tsx",
+          "type": "registry:component",
+          "target": "@components/microkit/stacking-toasts.tsx"
+        }
+      ]
+    },
+    {
+      "name": "autosave-status",
+      "type": "registry:component",
+      "title": "Autosave Status",
+      "description": "A status pill beside a field that reads Editing while you type, waits for a pause to spin into Saving, draws an orange check on Saved and then settles into a muted Saved just now, its width gliding between each label so the field never moves.",
+      "author": "henriquegpb <https://github.com/henriquegpb>",
+      "categories": [
+        "status",
+        "typing"
+      ],
+      "docs": "Live preview and the CSS, JavaScript and Tailwind variants: https://microkit.co/components/autosave-status",
+      "dependencies": [
+        "lucide",
+        "morphicons"
+      ],
+      "files": [
+        {
+          "path": "registry/microkit/autosave-status.tsx",
+          "type": "registry:component",
+          "target": "@components/microkit/autosave-status.tsx"
+        }
+      ]
+    },
+    {
+      "name": "skeleton-reveal",
+      "type": "registry:component",
+      "title": "Skeleton Reveal",
+      "description": "A profile card that loads as a shimmering skeleton cut to the exact shape of its content, then crossfades row by row into the real avatar, name and stats without a pixel of layout shift.",
+      "author": "henriquegpb <https://github.com/henriquegpb>",
+      "categories": [
+        "status",
+        "loading"
+      ],
+      "docs": "Live preview and the CSS, JavaScript and Tailwind variants: https://microkit.co/components/skeleton-reveal",
+      "files": [
+        {
+          "path": "registry/microkit/skeleton-reveal.tsx",
+          "type": "registry:component",
+          "target": "@components/microkit/skeleton-reveal.tsx"
+        }
+      ]
+    },
+    {
+      "name": "upload-dropzone",
+      "type": "registry:component",
+      "title": "Upload Dropzone",
+      "description": "A dashed dropzone that lifts toward a dragged file, turning solid orange while its cloud icon bobs, then becomes a file row whose bar fills as the upload runs and lands on a check; tapping it opens the file picker, so it works the same on a phone.",
+      "author": "henriquegpb <https://github.com/henriquegpb>",
+      "categories": [
+        "input",
+        "drag"
+      ],
+      "docs": "Live preview and the CSS, JavaScript and Tailwind variants: https://microkit.co/components/upload-dropzone",
+      "dependencies": [
+        "lucide",
+        "morphicons"
+      ],
+      "files": [
+        {
+          "path": "registry/microkit/upload-dropzone.tsx",
+          "type": "registry:component",
+          "target": "@components/microkit/upload-dropzone.tsx"
+        }
+      ]
+    },
+    {
+      "name": "notification-badge-bell",
+      "type": "registry:component",
+      "title": "Notification Badge Bell",
+      "description": "A bell that rings when a notification lands: its orange badge pops in from nothing, rolls each new count up into place and caps at 99+, then shrinks away the moment you open it.",
+      "author": "henriquegpb <https://github.com/henriquegpb>",
+      "categories": [
+        "status",
+        "click"
+      ],
+      "docs": "Live preview and the CSS, JavaScript and Tailwind variants: https://microkit.co/components/notification-badge-bell",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/microkit/notification-badge-bell.tsx",
+          "type": "registry:component",
+          "target": "@components/microkit/notification-badge-bell.tsx"
+        }
+      ]
+    },
+    {
+      "name": "squish-toggle-switch",
+      "type": "registry:component",
+      "title": "Squish Toggle Switch",
+      "description": "A switch whose thumb stretches toward where it is about to go while you press it, by finger, mouse or Space, then springs across with a little overshoot as the track fills orange on release.",
+      "author": "henriquegpb <https://github.com/henriquegpb>",
+      "categories": [
+        "input",
+        "click"
+      ],
+      "docs": "Live preview and the CSS, JavaScript and Tailwind variants: https://microkit.co/components/squish-toggle-switch",
+      "files": [
+        {
+          "path": "registry/microkit/squish-toggle-switch.tsx",
+          "type": "registry:component",
+          "target": "@components/microkit/squish-toggle-switch.tsx"
+        }
+      ]
+    },
+    {
+      "name": "drag-reorder-list",
+      "type": "registry:component",
+      "title": "Drag Reorder List",
+      "description": "A task list you reorder by its grip: the picked item lifts with an orange edge and follows your finger or pointer while its neighbours slide aside to open the gap, then settles into place without a jump; Space, the arrow keys and Escape do the same from the keyboard.",
+      "author": "henriquegpb <https://github.com/henriquegpb>",
+      "categories": [
+        "input",
+        "drag"
+      ],
+      "docs": "Live preview and the CSS, JavaScript and Tailwind variants: https://microkit.co/components/drag-reorder-list",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/microkit/drag-reorder-list.tsx",
+          "type": "registry:component",
+          "target": "@components/microkit/drag-reorder-list.tsx"
+        }
+      ]
+    },
+    {
       "name": "cursor-follow-share-button",
       "type": "registry:component",
       "title": "Cursor Follow Share Button",
@@ -79,25 +298,6 @@
           "path": "registry/microkit/cursor-follow-share-button.tsx",
           "type": "registry:component",
           "target": "@components/microkit/cursor-follow-share-button.tsx"
-        }
-      ]
-    },
-    {
-      "name": "focus-input",
-      "type": "registry:component",
-      "title": "Focus Field",
-      "description": "An input with a clean animated focus treatment.",
-      "author": "henriquegpb <https://github.com/henriquegpb>",
-      "categories": [
-        "input",
-        "focus"
-      ],
-      "docs": "Live preview and the CSS, JavaScript and Tailwind variants: https://microkit.co/components/focus-input",
-      "files": [
-        {
-          "path": "registry/microkit/focus-input.tsx",
-          "type": "registry:component",
-          "target": "@components/microkit/focus-input.tsx"
         }
       ]
     },

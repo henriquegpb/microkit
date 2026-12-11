@@ -1,0 +1,117 @@
+.drag-reorder,
+.drag-reorder * {
+  box-sizing: border-box;
+}
+
+.drag-reorder {
+  width: 260px;
+  max-width: 100%;
+  color: light-dark(#14181e, #f2f4f6);
+  font-family: inherit;
+}
+
+.drag-reorder__list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.drag-reorder__item {
+  position: relative;
+  transition: transform .3s cubic-bezier(.16, 1, .3, 1);
+}
+
+.drag-reorder__item[data-active="true"] {
+  z-index: 1;
+}
+
+.drag-reorder__item[data-following="true"],
+.drag-reorder__list[data-settling="true"] .drag-reorder__item {
+  transition: none;
+}
+
+.drag-reorder__card {
+  display: flex;
+  height: 38px;
+  align-items: center;
+  gap: 4px;
+  border-radius: 12px;
+  background: light-dark(#ffffff, #121418);
+  box-shadow:
+    inset 0 0 0 1px light-dark(#dfe3ea, #2b2f36),
+    0 4px 12px light-dark(rgba(246, 247, 249, .35), rgba(0, 0, 0, .25));
+  padding: 0 12px 0 4px;
+  transition:
+    transform .3s cubic-bezier(.16, 1, .3, 1),
+    box-shadow .3s cubic-bezier(.16, 1, .3, 1);
+}
+
+.drag-reorder__item[data-active="true"] .drag-reorder__card {
+  transform: scale(1.03);
+  box-shadow:
+    inset 0 0 0 1px #f97316,
+    0 12px 28px light-dark(rgba(20, 24, 30, .14), rgba(0, 0, 0, .55));
+}
+
+.drag-reorder__handle {
+  appearance: none;
+  display: grid;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  padding: 0;
+  color: light-dark(#5b6472, #9aa3ae);
+  cursor: grab;
+  touch-action: none;
+  transition: color .2s ease;
+}
+
+.drag-reorder__item[data-active="true"] .drag-reorder__handle {
+  color: #f97316;
+  cursor: grabbing;
+}
+
+.drag-reorder__handle:focus-visible {
+  outline: 2px solid #f97316;
+  outline-offset: -2px;
+}
+
+.drag-reorder__label {
+  overflow: hidden;
+  font-size: 14.5px;
+  font-weight: 500;
+  letter-spacing: -.01em;
+  line-height: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.drag-reorder__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  margin: 0;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drag-reorder__item,
+  .drag-reorder__card {
+    transition: none;
+  }
+
+  .drag-reorder__item[data-active="true"] .drag-reorder__card {
+    transform: none;
+  }
+}
