@@ -143,6 +143,20 @@ function CopyGlyph({ done, size = 16 }: { done: boolean; size?: number }) {
 }
 
 /*
+ * The two events that say a component was taken, not just looked at.
+ *
+ * Each carries two properties at most, because that is all Vercel keeps on a
+ * custom event on this plan; the code variant is one string for that reason.
+ * The registry fetches the CLI makes are counted on the server, in proxy.ts.
+ */
+function trackInstallCopy(component: string, source: "card" | "hero" | "component page") {
+  track("Install command copied", { component, source });
+}
+function trackCodeCopy(component: string, variant: string) {
+  track("Code copied", { component, variant });
+}
+
+/*
  * The install command, one click from the card. It sits inside `.card-info`
  * next to the name, but it cannot sit inside the link: a button nested in an
  * <a> is invalid and the click would also follow the link. So the bar is a
@@ -155,6 +169,7 @@ function CardCopyButton({ id, name }: { id: string; name: string }) {
   const command = registryInstallCommand(id, "npm");
   const copy = async () => {
     await navigator.clipboard?.writeText(command);
+    trackInstallCopy(id, "card");
     setCopied(true);
     setTimeout(() => setCopied(false), 1400);
   };
@@ -344,6 +359,7 @@ function RegistryCallout() {
 
   const copyCommand = async () => {
     await navigator.clipboard?.writeText(command);
+    trackInstallCopy(item.id, "hero");
     setCopied(true);
     setTimeout(() => setCopied(false), 1400);
   };
@@ -970,8 +986,9 @@ export function CodePanel({ item, copy, copied }: { item:Interaction; copy:(id:s
   const componentCode = (language === "JavaScript" ? toJavaScript(variant.component) : variant.component).trim();
   const cssCode = variant.css;
   const code = componentCode;
+  const copyAs = (file: string) => (id: string, text: string) => { copy(id, text); trackCodeCopy(item.id, `${language} · ${styling}${file ? ` · ${file}` : ""}`); };
 
-  return <div className="component-code"><section className="code-section"><h2>Code</h2><div className="code-selectors"><label><span>{language === "TypeScript" ? "TS" : "JS"}</span><select value={language} onChange={event=>setLanguage(event.target.value as "JavaScript" | "TypeScript")}><option>JavaScript</option><option>TypeScript</option></select></label><label><span className={`code-style-logo ${styling.toLowerCase()}`}>{styling === "CSS" ? <Image src="/assets/img/CSS.svg" alt="" width={17} height={17} /> : <Image src="/assets/img/Tailwind.svg" alt="" width={20} height={12} />}</span><select value={styling} onChange={event=>setStyling(event.target.value as "CSS" | "Tailwind")}><option>CSS</option><option>Tailwind</option></select></label></div>{styling === "CSS" ? <div className="code-files"><div className="code-file"><h3>{language} component</h3><CodeSnippet label={`${item.id}-${language}`} code={componentCode} item={item} copy={copy} copied={copied}/></div><div className="code-file"><h3>CSS</h3><CodeSnippet label={`${item.id}-css`} code={cssCode} item={item} copy={copy} copied={copied}/></div></div> : <CodeSnippet label={`${item.id}-${language}-tailwind`} code={code} item={item} copy={copy} copied={copied}/>}</section></div>
+  return <div className="component-code"><section className="code-section"><h2>Code</h2><div className="code-selectors"><label><span>{language === "TypeScript" ? "TS" : "JS"}</span><select value={language} onChange={event=>setLanguage(event.target.value as "JavaScript" | "TypeScript")}><option>JavaScript</option><option>TypeScript</option></select></label><label><span className={`code-style-logo ${styling.toLowerCase()}`}>{styling === "CSS" ? <Image src="/assets/img/CSS.svg" alt="" width={17} height={17} /> : <Image src="/assets/img/Tailwind.svg" alt="" width={20} height={12} />}</span><select value={styling} onChange={event=>setStyling(event.target.value as "CSS" | "Tailwind")}><option>CSS</option><option>Tailwind</option></select></label></div>{styling === "CSS" ? <div className="code-files"><div className="code-file"><h3>{language} component</h3><CodeSnippet label={`${item.id}-${language}`} code={componentCode} item={item} copy={copyAs("component")} copied={copied}/></div><div className="code-file"><h3>CSS</h3><CodeSnippet label={`${item.id}-css`} code={cssCode} item={item} copy={copyAs("stylesheet")} copied={copied}/></div></div> : <CodeSnippet label={`${item.id}-${language}-tailwind`} code={code} item={item} copy={copyAs("")} copied={copied}/>}</section></div>
 }
 function getSnippetLanguage(label: string): Language {
   if (label.endsWith("-css")) return "css";
@@ -1029,7 +1046,7 @@ function Installation({ item, copy, copied }: { item:Interaction; copy:(id:strin
       <span className="install-managers-indicator" aria-hidden="true" />
       {PACKAGE_MANAGERS.map(name=><button key={name} type="button" role="tab" aria-selected={manager===name} className={manager===name ? "active" : ""} onClick={()=>setManager(name)}><PackageManagerLogo name={name}/>{name}</button>)}
     </div>
-    <CodeBlock label="Terminal" code={registryInstallCommand(item.id, manager)} item={item} copy={copy} copied={copied}/>
+    <CodeBlock label="Terminal" code={registryInstallCommand(item.id, manager)} item={item} copy={(id, text)=>{ copy(id, text); trackInstallCopy(item.id, "component page"); }} copied={copied}/>
     <InstallSkillHint/>
   </section>;
 }
