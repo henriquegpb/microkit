@@ -23,7 +23,7 @@ export default function PrivacyPage() {
     <main className="legal-page">
       <Link className="legal-back" href="/">← {SITE_NAME}</Link>
       <h1>Privacy</h1>
-      <p className="legal-updated">Last updated December 10, 2026</p>
+      <p className="legal-updated">Last updated December 14, 2026</p>
 
       <h2>The agent skill and Claude Code plugin</h2>
       <p>
@@ -46,6 +46,11 @@ export default function PrivacyPage() {
       <p>
         {SITE_URL.replace("https://", "")} counts page views and a few events, such as copying an install command, with
         Vercel Web Analytics, which uses no cookies and does not identify you.
+      </p>
+      <p>
+        What you build in the Studio lives in the page address, after the <code>#</code>, which browsers never send to a
+        server, and it is removed from every analytics event. Studio events record only which blocks, triggers and
+        presets are used, never text you type.
       </p>
       <p>
         Your favorites, theme and sidebar choice are saved in your browser&apos;s local storage and never leave your

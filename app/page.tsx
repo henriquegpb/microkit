@@ -925,6 +925,20 @@ const NAV_ITEMS = [
   { label: "Favorites", icon: "heart", view: "favorites" },
 ] satisfies { label: string; icon: "layers" | "library" | "heart"; view: LibraryView }[];
 
+/*
+ * The Studio's door in the sidebar. The little stack is the Studio in
+ * miniature: a trigger, then blocks, one of them running alongside another.
+ * On hover it plays, each block lighting up in turn the way the Studio shows a
+ * running interaction.
+ */
+function StudioCard() {
+  return <Link className="studio-card" href="/studio" onClick={()=>track("Studio clicked", { source: "sidebar" })}>
+    <span className="studio-card-copy"><b>Studio <em>Beta</em></b><span>Snap blocks into your own microinteraction.</span></span>
+    <span className="studio-card-art" aria-hidden="true"><i className="sc-hat"/><i className="sc-block sc-motion"/><i className="sc-block sc-content sc-with"/><i className="sc-block sc-flow"/></span>
+    <span className="studio-card-cta">Open Studio<span className="studio-card-arrow" aria-hidden="true"><ArrowRight size={13} strokeWidth={2.4}/></span></span>
+  </Link>;
+}
+
 function Sidebar({ open, toggle, view, counts, choose }: { open:boolean; toggle:()=>void; view?:LibraryView; counts?:Record<LibraryView,number>; choose:(view:LibraryView)=>void }) {
   const navRef = useRef<HTMLDivElement>(null);
   const indicatorRef = useRef<HTMLSpanElement>(null);
@@ -959,7 +973,7 @@ function Sidebar({ open, toggle, view, counts, choose }: { open:boolean; toggle:
 
   const select = (i: number) => { if (!view) setLocalActiveIndex(i); choose(NAV_ITEMS[i].view); };
 
-  return <aside className={`sidebar ${open?"":"collapsed"}`}><div className="sidebar-brand"><button className="brand" onClick={()=>location.reload()}><i/>MicroKit <span>UI</span></button><button className="sidebar-trigger" onClick={toggle} onMouseEnter={()=>sidebarToggleIconRef.current?.startAnimation()} onMouseLeave={()=>sidebarToggleIconRef.current?.stopAnimation()} aria-label={open ? "Collapse sidebar" : "Expand sidebar"}>{open ? <PanelLeftCloseIcon ref={sidebarToggleIconRef} size={16}/> : <PanelLeftOpenIcon ref={sidebarToggleIconRef} size={16}/>}</button></div><div className="sidebar-scroll" ref={navRef}><Glide items=".sidebar-nav-item" className="sidebar-glide"/>{open && <span ref={indicatorRef} className="sidebar-nav-indicator" aria-hidden="true"/>}{NAV_ITEMS.map((item, i)=><button key={item.label} ref={el=>{btnRefs.current[i]=el;}} className={`sidebar-nav-item ${activeIndex===i?"sidebar-nav-item--active":""}`} onClick={()=>select(i)} onMouseEnter={()=>navIconRefs.current[i]?.startAnimation()} onMouseLeave={()=>navIconRefs.current[i]?.stopAnimation()}><span className="side-row"><span className="sidebar-nav-item-icon"><NavigationIcon ref={icon=>{navIconRefs.current[i]=icon;}} name={item.icon}/></span>{item.label}</span><em>{liveCounts[item.view]}</em></button>)}</div></aside>;
+  return <aside className={`sidebar ${open?"":"collapsed"}`}><div className="sidebar-brand"><button className="brand" onClick={()=>location.reload()}><i/>MicroKit <span>UI</span></button><button className="sidebar-trigger" onClick={toggle} onMouseEnter={()=>sidebarToggleIconRef.current?.startAnimation()} onMouseLeave={()=>sidebarToggleIconRef.current?.stopAnimation()} aria-label={open ? "Collapse sidebar" : "Expand sidebar"}>{open ? <PanelLeftCloseIcon ref={sidebarToggleIconRef} size={16}/> : <PanelLeftOpenIcon ref={sidebarToggleIconRef} size={16}/>}</button></div><div className="sidebar-scroll" ref={navRef}><StudioCard/><Glide items=".sidebar-nav-item" className="sidebar-glide"/>{open && <span ref={indicatorRef} className="sidebar-nav-indicator" aria-hidden="true"/>}{NAV_ITEMS.map((item, i)=><button key={item.label} ref={el=>{btnRefs.current[i]=el;}} className={`sidebar-nav-item ${activeIndex===i?"sidebar-nav-item--active":""}`} onClick={()=>select(i)} onMouseEnter={()=>navIconRefs.current[i]?.startAnimation()} onMouseLeave={()=>navIconRefs.current[i]?.stopAnimation()}><span className="side-row"><span className="sidebar-nav-item-icon"><NavigationIcon ref={icon=>{navIconRefs.current[i]=icon;}} name={item.icon}/></span>{item.label}</span><em>{liveCounts[item.view]}</em></button>)}</div></aside>;
 }
 function SponsorCard() { return <section className="sponsor-card" aria-label="Sponsors"><span className="sponsor-badge">Sponsors</span><a className="sponsor-card-nora" href="https://www.noraai.co/" target="_blank" rel="noreferrer" aria-label="Visit Nora" onClick={()=>track("Sponsor clicked", { sponsor: "Nora", placement: "sidebar" })}><span className="sponsor-card-tier">Diamond</span><Image src="/assets/img/Nora.svg" alt="Nora" width={104} height={20} /><p>Your AI Personal Assistant</p></a><a className="sponsor-cta" href="/sponsors" onClick={()=>track("View sponsors clicked")}><span>View sponsors</span><span className="sponsor-cta-icon" aria-hidden="true"><ArrowRight className="sponsor-cta-arrow sponsor-cta-arrow-current" size={16} strokeWidth={2.3}/><ArrowRight className="sponsor-cta-arrow sponsor-cta-arrow-incoming" size={16} strokeWidth={2.3}/></span></a></section> }
 export function CodePanel({ item, copy, copied }: { item:Interaction; copy:(id:string,t:string)=>void; copied:string|null }) {

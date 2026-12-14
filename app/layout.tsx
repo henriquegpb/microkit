@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Analytics } from "@vercel/analytics/next";
+import { SiteAnalytics } from "../components/site-analytics";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import {
@@ -163,7 +163,7 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: NO_FLASH }} />
       </head>
-      <body className="min-h-full flex flex-col">{children}<Analytics /></body>
+      <body className="min-h-full flex flex-col">{children}<SiteAnalytics /></body>
     </html>
   );
 }
