@@ -61,6 +61,7 @@ import { definition as CompleteSpinnerButtonDefinition } from "./complete-spinne
 import { definition as CopyConfirmButtonDefinition } from "./copy-confirm-button/definition";
 import { definition as ShakeErrorFieldDefinition } from "./shake-error-field/definition";
 import { definition as PasswordStrengthFieldDefinition } from "./password-strength-field/definition";
+import { definition as VerificationCodeFieldDefinition } from "./verification-code-field/definition";
 import { definition as StackingToastsDefinition } from "./stacking-toasts/definition";
 import { definition as AutosaveStatusDefinition } from "./autosave-status/definition";
 import { definition as SkeletonRevealDefinition } from "./skeleton-reveal/definition";
@@ -75,6 +76,7 @@ export const interactionDefinitions: Interaction[] = [
   CopyConfirmButtonDefinition,
   ShakeErrorFieldDefinition,
   PasswordStrengthFieldDefinition,
+  VerificationCodeFieldDefinition,
   StackingToastsDefinition,
   AutosaveStatusDefinition,
   SkeletonRevealDefinition,

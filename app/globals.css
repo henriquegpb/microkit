@@ -403,37 +403,6 @@ html::-webkit-scrollbar-thumb:hover{background:var(--text-dim)}
    the top of the window as when it stuck to the top of the inner scroller. */
 .sponsors-rail{top:57px}
 
-/* The animated field behind the top of the home page.
-   Absolute inside the scroller, not fixed, so it travels with the hero and is
-   gone by the time the grid is what you are reading. The row above it is the
-   whole of the page's content, so one stacking rule there keeps every card,
-   heading and control in front of the canvas. */
-.gallery-workspace{position:relative}
-.gallery-row{position:relative;z-index:1}
-.home-field{
-  position:absolute;
-  inset:0 0 auto;
-  height:clamp(360px,72vh,900px);
-  z-index:0;
-  pointer-events:none;
-  /* The bottom edge is masked away rather than covered by a second dark panel:
-     nothing is painted over the page, the canvas simply stops existing. It is
-     fully gone by 88% of a 72vh layer — around two thirds down the first
-     screen — so the fold is never where the effect ends. */
-  -webkit-mask-image:linear-gradient(to bottom,var(--black) 0%,#000c 34%,#0006 62%,transparent 88%);
-  mask-image:linear-gradient(to bottom,var(--black) 0%,#000c 34%,#0006 62%,transparent 88%);
-  /* The canvas paints its first frame at full strength; without this the field
-     would arrive in one frame, whenever WebGL happens to be ready. `both` holds
-     the end state, which is also where the layer's overall strength is set. */
-  animation:home-field-in 1.6s cubic-bezier(.22,1,.36,1) .12s both;
-}
-/* .38 rather than full strength: the hero card carries its own orange (the
-   skill pill, the demo caption, the grid flashes), and at .88 the field behind
-   it was the loudest thing on the screen. */
-@keyframes home-field-in{from{opacity:0}to{opacity:.38}}
-/* The still counterpart of the shader, from the same three colours. */
-.home-field-still{position:absolute;inset:0;background:radial-gradient(120% 90% at 8% 0%,#8a3d0d55,#2e140429 45%,transparent 70%)}
-@media (prefers-reduced-motion:reduce){.home-field{animation:none;opacity:.38}}
 .sidebar-trigger{border:0;background:transparent}.sidebar-trigger:hover{border:0;background:transparent;color:var(--text)}
 .component-code{width:min(100%,1220px);min-width:0}.code-section{min-width:0}.code-snippet{max-width:100%;overflow-x:auto;overflow-y:hidden}.code-snippet pre{width:max-content;min-width:100%;overflow:visible}.snippet-line{white-space:pre;overflow-wrap:normal}
 .sponsor-cta { position:relative; display:flex; align-items:center; justify-content:center; gap:8px; width:100%; padding:13px; border-radius:11px; background:var(--blue); color:var(--brand-surface); font-size:14px; font-weight:700; text-decoration:none; transition:background .16s, transform .16s; }.sponsor-cta:hover { background:var(--brand-strong); }.sponsor-cta-icon{position:relative;display:grid;width:16px;height:18px;place-items:center;overflow:hidden}.sponsor-cta-arrow{position:absolute;transform:rotate(-45deg);transition:transform .42s cubic-bezier(.16,1,.3,1)}.sponsor-cta-arrow-incoming{transform:translate(-16px,12px) rotate(-45deg)}.sponsor-cta:hover .sponsor-cta-arrow-current,.sponsor-cta:focus-visible .sponsor-cta-arrow-current{transform:translate(16px,-12px) rotate(-45deg)}.sponsor-cta:hover .sponsor-cta-arrow-incoming,.sponsor-cta:focus-visible .sponsor-cta-arrow-incoming{transform:translate(0,0) rotate(-45deg)}
@@ -1216,16 +1185,6 @@ a.card-info:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
   filter: brightness(0);
   opacity: .82;
 }
-
-/*
- * O campo do hero não existe no tema claro.
- *
- * `HomeBackground` também deixa de montá-lo, para não criar um contexto WebGL
- * que ninguém vai ver; esta regra é o que cobre os frames antes de o componente
- * rodar, já que o HTML do servidor é renderizado no tema escuro e só o script
- * inline sabe qual é o tema antes da hidratação.
- */
-:root[data-theme="light"] .home-field { display: none; }
 
 /*
  * A marca do GitHub é um SVG `fill="white"`, desenhado para a topbar escura.

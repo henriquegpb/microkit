@@ -133,6 +133,25 @@
       ]
     },
     {
+      "name": "verification-code-field",
+      "type": "registry:component",
+      "title": "Verification Code Field",
+      "description": "Six boxes for a one-time code, backed by one real input so paste and the browser's code autofill still fill all six at once. Each digit flips up into its box and flips back down when deleted, the next empty box lights up with a caret, and on the sixth digit the whole row checks the code as one: borders go quiet, then green, or red with a small shake and an empty row to try again.",
+      "author": "henriquegpb <https://github.com/henriquegpb>",
+      "categories": [
+        "input",
+        "typing"
+      ],
+      "docs": "Live preview and the CSS, JavaScript and Tailwind variants: https://microkit.co/components/verification-code-field",
+      "files": [
+        {
+          "path": "registry/microkit/verification-code-field.tsx",
+          "type": "registry:component",
+          "target": "@components/microkit/verification-code-field.tsx"
+        }
+      ]
+    },
+    {
       "name": "stacking-toasts",
       "type": "registry:component",
       "title": "Stacking Toasts",

@@ -63,6 +63,7 @@ import { CompleteSpinnerButton } from "./complete-spinner-button/component";
 import { CopyConfirmButton } from "./copy-confirm-button/component";
 import { ShakeErrorField } from "./shake-error-field/component";
 import { PasswordStrengthField } from "./password-strength-field/component";
+import { VerificationCodeField } from "./verification-code-field/component";
 import { StackingToasts } from "./stacking-toasts/component";
 import { AutosaveStatus } from "./autosave-status/component";
 import { SkeletonReveal } from "./skeleton-reveal/component";
@@ -74,6 +75,7 @@ const interactionComponents: Record<string, ComponentType> = {
   "copy-confirm-button": CopyConfirmButton,
   "shake-error-field": ShakeErrorField,
   "password-strength-field": PasswordStrengthField,
+  "verification-code-field": VerificationCodeField,
   "stacking-toasts": StackingToasts,
   "autosave-status": AutosaveStatus,
   "skeleton-reveal": SkeletonReveal,
